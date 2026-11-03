@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Orientación para 2.º de Bachillerato: PAU, universidad, notas de corte, ponderaciones, CFGS y plan de decisión." name="description"/>
+<title>Orienta 2.º Bach · IES Luis Cobiella Cuevas</title>
+<style>
+:root{
+ --bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;
+ --blue:#0071e3;--green:#248a3d;--purple:#7c3aed;--orange:#f59e0b;--cyan:#0f9fa8;--red:#b42318;
+ --shadow:0 18px 55px rgba(0,0,0,.07);--r:30px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;line-height:1.52;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{padding:64px 18px 52px;background:radial-gradient(circle at 78% 0,#e8f3ff 0,transparent 34%),linear-gradient(180deg,#fff,#f5f5f7)}
+.wrap,section{max-width:1200px;margin:auto}
+.eyebrow{display:inline-flex;padding:8px 13px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.82rem;font-weight:750}
+h1{font-size:clamp(3rem,8vw,6rem);line-height:.92;letter-spacing:-.055em;margin:20px 0 16px;max-width:1050px}
+.hero-lead{max-width:900px;font-size:clamp(1.15rem,2.2vw,1.5rem);color:var(--muted);line-height:1.38}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.btn,button{border:0;border-radius:999px;padding:12px 18px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.btn.secondary,button.secondary{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.1)}
+.notice{padding:16px 18px;border-radius:21px;background:#fff8de;border:1px solid #f0dda3;color:#5b4700;margin-top:18px}
+nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{max-width:1200px;margin:auto;padding:9px 12px;display:flex;gap:5px;overflow:auto}.nav a{white-space:nowrap;color:#424245;font-weight:650;font-size:.9rem;padding:8px 10px;border-radius:999px;min-height:40px}
+main{padding:28px 16px 100px}section{margin-bottom:26px;scroll-margin-top:78px}
+.card{position:relative;overflow:hidden;background:#fff;border-radius:var(--r);padding:clamp(22px,4vw,40px);border:1px solid rgba(0,0,0,.055);box-shadow:var(--shadow)}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--accent,var(--blue))}
+#ruta{--accent:#0071e3}#pau{--accent:#7c3aed}#simulador{--accent:#34c759}#grados{--accent:#0f9fa8}#cfgs{--accent:#248a3d}#plan{--accent:#0066cc}
+h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 14px}h3{font-size:1.22rem;margin:.15rem 0 .5rem}
+.small{font-size:.9rem;color:var(--muted)}.tiny{font-size:.8rem;color:var(--muted)}
+.grid2,.grid3,.grid4{display:grid;gap:14px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mini{background:#fafafa;border:1px solid rgba(0,0,0,.06);border-radius:23px;padding:19px}
+.big{font-size:2.2rem;font-weight:780;letter-spacing:-.045em}
+.choice-path{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.formula{font-size:clamp(1.15rem,3vw,1.65rem);font-weight:760;letter-spacing:-.02em;background:#f5f5f7;padding:18px;border-radius:21px;margin:16px 0}
+.calc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-size:16px;border:1px solid rgba(0,0,0,.13);border-radius:14px;background:#fff;padding:11px 12px;color:var(--ink);width:100%;margin-top:6px}
+.calc-result{margin-top:18px;padding:20px;border-radius:24px;background:linear-gradient(145deg,#eef8f1,#f8fbff);border:1px solid rgba(36,138,61,.15)}
+.score{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.weight-grid{display:grid;grid-template-columns:1.5fr .7fr .7fr;gap:8px;align-items:end;margin-top:10px}
+.degree-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.degree-tools input{max-width:330px;margin:0}.degree-tools select{max-width:260px;margin:0}
+.degree-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.degree-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:22px;padding:17px;display:flex;flex-direction:column;min-height:225px}
+.degree-card .uni{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.72rem;font-weight:750}
+.branch{color:var(--muted);font-size:.83rem;margin-top:4px}
+.cutbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.cut{background:#f7f7f9;border-radius:16px;padding:11px}.cut b{display:block;font-size:1.25rem}.cut span{font-size:.76rem;color:var(--muted)}
+.trend.up{color:#a24a00}.trend.down{color:#20763b}.trend.flat{color:#555}
+.degree-card .actions{margin-top:auto}
+.filter-status{font-size:.88rem;color:var(--muted);margin:8px 0 12px}
+.pau-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.pau-step{padding:16px;border-radius:20px;background:#fafafa;border:1px solid rgba(0,0,0,.06)}.pau-step b{display:block;margin-bottom:5px}
+.viewer{margin-top:14px;border:1px solid rgba(0,0,0,.08);border-radius:22px;overflow:hidden;background:#f7f7f9}.viewer iframe{width:100%;height:620px;border:0;display:block}
+.fpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:11px}.fpitem{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:15px}.fpitem .where{color:var(--muted);font-size:.87rem}.pill{display:inline-flex;padding:4px 8px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.72rem;font-weight:700;margin-top:8px}
+.tablewrap{overflow:auto;border:1px solid rgba(0,0,0,.07);border-radius:20px;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid rgba(0,0,0,.06);text-align:left}th{background:#fafafa}
+.planout{display:none;margin-top:14px;padding:18px;border-radius:21px;background:#f2f8ff}.planout.show{display:block}
+.sourcebox{font-size:.84rem;color:var(--muted)}
+.mobile-nav,.mobile-sheet,.mobile-overlay{display:none}
+@media(max-width:950px){.grid3,.grid4{grid-template-columns:1fr 1fr}.calc-grid{grid-template-columns:1fr 1fr}.pau-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ body{padding-bottom:82px}header{padding:38px 15px 30px}h1{font-size:clamp(2.7rem,16vw,4.4rem)}main{padding:18px 12px 42px}nav{display:none}
+ .card{padding:22px 17px;border-radius:25px}.grid2,.grid3,.grid4,.calc-grid,.pau-steps{grid-template-columns:1fr}.weight-grid{grid-template-columns:1fr 1fr}.weight-grid label:first-child{grid-column:1/-1}
+ .viewer iframe{height:500px}.degree-tools{display:grid;grid-template-columns:1fr}.degree-tools input,.degree-tools select{max-width:none}
+ .mobile-nav{display:grid;position:fixed;left:9px;right:9px;bottom:9px;z-index:90;grid-template-columns:repeat(5,1fr);gap:3px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:7px;box-shadow:0 15px 38px rgba(0,0,0,.16)}
+ .mobile-nav a,.mobile-nav button{background:transparent!important;color:#555!important;border:0!important;padding:5px 2px;min-height:52px;font-size:.68rem;display:flex;flex-direction:column;gap:2px}.micon{font-size:1.15rem}
+ .mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:91}.mobile-sheet{position:fixed;left:10px;right:10px;bottom:82px;z-index:92;background:#fff;border-radius:25px;padding:17px;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+ .mobile-overlay.show,.mobile-sheet.show{display:block}.mobile-more{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mobile-more a{padding:12px;border-radius:15px;background:#f7f7f9;color:#1d1d1f;font-weight:650}
+}
+@media print{nav,.no-print,.mobile-nav,.mobile-sheet,.mobile-overlay{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+
+/* Inserción laboral universitaria · Fundación BBVA-Ivie / U-Ranking 2026 */
+.bbva-section{--accent:#1f6f5c}
+.bbva-table{margin-top:16px}
+.bbva-table table{min-width:980px}
+.bbva-table th:nth-child(n+2),.bbva-table td:nth-child(n+2){text-align:center}
+.bbva-group{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:750;margin-bottom:2px}
+.bbva-source{margin-top:14px;padding:14px 16px;border-radius:19px;background:#f5faf8;border:1px solid rgba(31,111,92,.13)}
+.bbva-conclusions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:16px}
+.bbva-conclusion{background:#fafafa;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:16px}
+.bbva-conclusion h3{font-size:1rem;margin:.1rem 0 .45rem}
+.bbva-conclusion p{font-size:.88rem;color:var(--muted)}
+@media(max-width:900px){.bbva-conclusions{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.bbva-conclusions{grid-template-columns:1fr}}
+
+
+/* Mercado laboral FP y oficios técnicos */
+.fpmarket{--accent:#2d8a4e}
+.fpmarket-kpis{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:11px;margin:17px 0}
+.fpmarket-kpi{border-radius:21px;padding:17px;background:#f7faf8;border:1px solid rgba(45,138,78,.10)}
+.fpmarket-kpi strong{display:block;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1;letter-spacing:-.04em;margin-bottom:5px;color:#226b3d}
+.fpmarket-kpi span{font-size:.84rem;color:var(--muted)}
+.fpmarket-table table{min-width:820px}
+.fpmarket-table th:nth-child(n+2),.fpmarket-table td:nth-child(n+2){text-align:center}
+.fpmarket-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+.fpmarket-card{background:#fafafa;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:16px}
+.fpmarket-card h3{font-size:1rem;margin:.1rem 0 .4rem}
+.fpmarket-card p{font-size:.87rem;color:var(--muted);margin:.2rem 0}
+.fpmarket-source{margin-top:14px;padding:14px 16px;border-radius:18px;background:#f5faf8;border:1px solid rgba(45,138,78,.12)}
+.fpbar{display:flex;height:13px;border-radius:999px;overflow:hidden;background:#ececef;margin:10px 0 6px}
+.fpbar .fp{width:41.42%;background:#34a853}.fpbar .uni{width:18.79%;background:#7c3aed}
+@media(max-width:850px){.fpmarket-kpis,.fpmarket-cards{grid-template-columns:1fr}}
+
+
+/* U-Ranking 2026 · tabla interactiva */
+.bbva-updated{display:inline-flex;padding:6px 10px;border-radius:999px;background:#eaf7ef;color:#226b3d;font-size:.78rem;font-weight:750;margin-bottom:10px}
+.bbva-sortbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:15px 0 10px}
+.bbva-sortbar>span{font-size:.86rem;color:var(--muted);font-weight:700}
+.bbva-sortbar button{min-height:38px;padding:8px 12px;font-size:.82rem}
+.bbva-sortbar button.active{background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}
+.urank-table th{white-space:normal}
+.urank-table .thsort{all:unset;cursor:pointer;font-weight:750;line-height:1.25}
+.urank-table .thsort:hover{text-decoration:underline}
+.urank-table td:nth-child(n+2),.urank-table th:nth-child(n+2){text-align:center}
+.urank-table td strong{white-space:nowrap}
+.curriculum-link-compact{margin-top:18px;padding:16px 18px;border-radius:20px;background:#f7f7f9;border:1px solid rgba(0,0,0,.07)}
+
+
+/* Simulador PAU: etiquetas más claras */
+#simulador .calc-grid label,#simulador .weight-grid label{display:flex;flex-direction:column}
+#simulador .calc-grid .tiny{margin-top:6px;font-weight:400}
+@media(max-width:950px){#simulador .calc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){#simulador .calc-grid,#simulador .weight-grid{grid-template-columns:1fr}}
+
+
+/* U-Ranking completo desplegable */
+.uranking-collapsible{margin-top:18px;border:1px solid rgba(0,0,0,.08);border-radius:22px;background:#fafafa;overflow:hidden}
+.uranking-collapsible summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:780;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+.uranking-collapsible summary::-webkit-details-marker{display:none}
+.uranking-collapsible summary:after{content:'＋';font-size:1.25rem;color:var(--muted)}
+.uranking-collapsible[open] summary:after{content:'−'}
+.uranking-frame-wrap{border-top:1px solid rgba(0,0,0,.07);background:#fff;padding:0}
+.uranking-frame-wrap iframe{display:block;width:100%;height:780px;border:0;background:#f5f5f7}
+@media(max-width:760px){.uranking-frame-wrap iframe{height:720px}.uranking-collapsible summary{padding:15px}}
+
+
+/* Buscador de grados plegable */
+.degree-collapsible{margin-top:16px;border:1px solid rgba(0,0,0,.08);border-radius:22px;background:#fafafa;overflow:hidden}
+.degree-collapsible>summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.degree-collapsible>summary::-webkit-details-marker{display:none}
+.degree-collapsible>summary:after{content:"+";font-size:1.5rem;font-weight:500;color:#6e6e73}
+.degree-collapsible[open]>summary:after{content:"–"}
+.degree-collapsible[open]>summary{background:#fff;border-bottom:1px solid rgba(0,0,0,.07)}
+.degree-collapsible-body{padding:18px;background:#fff}
+@media(max-width:760px){.degree-collapsible>summary{padding:16px;font-size:.96rem}.degree-collapsible-body{padding:13px}}
+
+
+/* Bloques desplegables compactos */
+.compact-disclosure{border:0}
+.compact-disclosure>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:4px 0;min-height:64px
+}
+.compact-disclosure>summary::-webkit-details-marker{display:none}
+.compact-disclosure>summary>div{display:flex;align-items:center;gap:13px;min-width:0}
+.compact-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#eef8f1;font-size:1.35rem;flex:0 0 auto}
+.compact-disclosure summary strong{display:block;font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.compact-disclosure summary small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.compact-plus{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#f2f2f7;font-size:1.4rem;font-weight:500;flex:0 0 auto;transition:transform .2s ease
+}
+.compact-disclosure[open] .compact-plus{transform:rotate(45deg)}
+.compact-body{padding-top:18px;border-top:1px solid rgba(0,0,0,.07);margin-top:8px}
+@media(max-width:760px){
+  .compact-disclosure>summary{min-height:58px}
+  .compact-icon{width:40px;height:40px}
+  .compact-disclosure summary small{font-size:.76rem}
+}
+
+
+/* PDF de ponderaciones plegable */
+.pdf-disclosure{margin-top:14px}
+.pdf-disclosure .compact-icon{background:#f3efff}
+.pdf-disclosure .compact-body{padding-top:14px}
+.pdf-disclosure .viewer{margin-top:0}
+.pdf-disclosure:not([open]) iframe{display:none}
+
+
+/* Resumen visible U-Ranking 2026 */
+.urank-preview{margin-bottom:16px}
+.urank-preview>h2{margin-top:8px}
+.urank-preview-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;margin:16px 0 10px
+}
+.urank-mini{
+  padding:14px;border-radius:18px;background:#fafafa;
+  border:1px solid rgba(0,0,0,.06)
+}
+.urank-mini span{
+  display:block;font-size:.82rem;font-weight:700;
+  color:#424245;margin-bottom:5px
+}
+.urank-mini strong{
+  display:block;font-size:1.55rem;letter-spacing:-.035em
+}
+.urank-mini small{
+  display:block;color:var(--muted);font-size:.75rem;margin-top:2px
+}
+.urank-preview-note{margin-top:10px}
+@media(max-width:850px){
+  .urank-preview-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){
+  .urank-preview-grid{grid-template-columns:1fr 1fr}
+  .urank-mini{padding:12px}
+  .urank-mini strong{font-size:1.3rem}
+}
+
+/* Resumen por grandes ramas */
+.urank-mini strong{font-size:1.32rem}
+.urank-mini small{line-height:1.35}
+@media(max-width:500px){
+  .urank-preview-grid{grid-template-columns:1fr}
+}
+
+/* ULL + ULPGC equilibradas en ponderaciones */
+#ponderaciones .mini .actions{gap:8px}
+#ponderaciones .mini .actions .btn{flex:1 1 150px}
+@media(max-width:700px){
+  #ponderaciones .grid2{grid-template-columns:1fr}
+  #ponderaciones .mini .actions{display:grid;grid-template-columns:1fr}
+  #ponderaciones .mini .actions .btn{width:100%}
+}
+
+/* Organización compacta: ponderaciones en 1 y enlaces universitarios en 4 */
+.early-ponderaciones{
+  margin-top:16px;padding:16px 18px;border-radius:21px;
+  background:linear-gradient(145deg,#f5f1ff,#fbfbff);
+  border:1px solid rgba(124,58,237,.12);
+  display:flex;justify-content:space-between;align-items:center;gap:18px
+}
+.early-ponderaciones h3{margin:0 0 5px}
+.early-ponder-actions{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+.degree-official-links{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:16px 0
+}
+.degree-link-card{
+  padding:17px;border-radius:21px;background:#fafafa;
+  border:1px solid rgba(0,0,0,.06)
+}
+.degree-link-card h3{margin:.05rem 0 .45rem}
+.degree-link-card .actions{margin-top:12px;gap:7px}
+.degree-link-card .btn{padding:10px 13px;font-size:.86rem}
+@media(max-width:850px){
+  .early-ponderaciones{display:block}
+  .early-ponder-actions{margin-top:12px}
+  .degree-official-links{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .early-ponder-actions,.degree-link-card .actions{display:grid;grid-template-columns:1fr}
+  .early-ponder-actions .btn,.degree-link-card .btn{width:100%}
+}
+
+/* Enlaces de ponderaciones colocados donde se usan */
+.ponder-links-inline{
+  margin-top:14px;padding-top:13px;border-top:1px solid rgba(0,0,0,.07)
+}
+.ponder-links-inline .actions{margin-top:8px}
+.pau-ponder-links{
+  margin-top:14px;padding:14px 16px;border-radius:19px;
+  background:#f7f4ff;border:1px solid rgba(124,58,237,.12)
+}
+.pau-ponder-links .actions{margin-top:9px}
+@media(max-width:600px){
+  .ponder-links-inline .actions,.pau-ponder-links .actions{
+    display:grid;grid-template-columns:1fr
+  }
+  .ponder-links-inline .btn,.pau-ponder-links .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<span class="eyebrow">IES Luis Cobiella Cuevas · 2.º Bachillerato</span>
+<h1>Tu siguiente paso,<br/>con números.</h1>
+<p class="hero-lead">Simula tu PAU, compara grados, entiende las ponderaciones, mira notas de corte reales y construye un <strong>Plan A, Plan B y Plan C</strong> entre universidad y Ciclos Formativos de Grado Superior.</p>
+<div class="actions no-print">
+<a class="btn" href="#simulador">Simular mi nota</a>
+<a class="btn secondary" href="#grados">Buscar grados</a>
+<a class="btn secondary" href="#cfgs">Explorar CFGS</a>
+<a class="btn secondary" href="orientacion_4ESO.html">Orientación 4.º ESO</a>
+</div>
+<div class="notice"><strong>Curso 2026-27:</strong> las notas de corte de 2026-27 sirven como referencia para el acceso 2027-28, pero no garantizan plaza. Las fechas PAU/preinscripción de 2027 deberán actualizarse cuando se publiquen oficialmente.</div>
+</div>
+</header>
+<nav class="no-print"><div class="nav"><a href="#ruta">Mi ruta</a><a href="#pau">PAU</a><a href="#simulador">Simulador</a><a href="#grados">Grados</a><a href="#empleabilidad">Empleo universidad</a><a href="#mercado-fp">Empleo FP</a><a href="#cfgs">CFGS</a><a href="#plan">Mi plan</a></div></nav>
+<main>
+<section id="ruta"><div class="card">
+<h2>1 · ¿Qué quiero hacer después?</h2>
+<div class="grid3">
+<div class="mini choice-path"><div><div class="big">🎓</div><h3>Universidad</h3><p>Necesitas título de Bachiller y superar la PAU. Después compites por plaza con una <strong>nota de admisión de hasta 14</strong>.</p></div><a class="btn no-print" href="#simulador">Calcular mi nota</a></div>
+<div class="mini choice-path"><div><div class="big">🧰</div><h3>CFGS</h3><p>El Título de Bachiller permite acceder a Ciclos Formativos de Grado Superior. Desde CFGS también puedes trabajar o continuar a la universidad.</p></div><a class="btn no-print" href="#cfgs">Ver Grado Superior</a></div>
+<div class="mini choice-path"><div><div class="big">🧭</div><h3>No lo tengo claro</h3><p>Compara varias rutas. Una decisión buena no es acertar “para siempre”, sino tener alternativas que realmente aceptarías.</p></div><a class="btn secondary no-print" href="#plan">Crear Plan A/B/C</a></div>
+</div>
+
+</div></section>
+<section id="pau"><div class="card">
+<h2>2 · La PAU sin líos</h2>
+<div class="formula">Nota de acceso = <strong>0,6 × Bachillerato + 0,4 × Fase General</strong></div>
+<p>Para que la Fase General pueda contar, su media debe ser al menos <strong>4</strong>; y para reunir el requisito de acceso a la universidad, la nota de acceso debe ser al menos <strong>5</strong>.</p>
+<div class="formula">Nota de admisión = <strong>Nota de acceso + a×M1 + b×M2</strong> · máximo 14</div>
+<p>Para cada grado se escogen automáticamente las <strong>dos materias aprobadas (≥5) que más te beneficien</strong> según sus ponderaciones. Una materia puede valer 0,2 para un grado, 0,1 para otro o no ponderar.</p>
+<div class="pau-steps">
+<div class="pau-step"><b>1 · Fase General</b><span class="small">Lengua + Historia de España o Historia de la Filosofía + Lengua Extranjera + materia general de modalidad.</span></div>
+<div class="pau-step"><b>2 · Fase de Opción</b><span class="small">Voluntaria. Puedes presentarte a materias adicionales para subir tu admisión.</span></div>
+<div class="pau-step"><b>3 · Ponderaciones</b><span class="small">Solo cuentan materias con nota ≥5 y se toman las dos aportaciones más favorables.</span></div>
+<div class="pau-step"><b>4 · Cada grado cambia</b><span class="small">La misma PAU puede darte notas de admisión diferentes para Medicina, ADE o Ingeniería.</span></div>
+</div>
+<div class="notice">Las calificaciones ponderables tienen vigencia durante el curso inmediatamente posterior y los dos cursos siguientes. La nota de acceso, una vez superada, tiene validez indefinida.</div>
+
+<div class="pau-ponder-links no-print">
+<strong>Tablas oficiales para saber qué materias te suman:</strong>
+<div class="actions">
+<a class="btn secondary" href="https://www.ull.es/admision-becas/pau/ponderaciones-las-titulaciones-la-ull/" rel="noopener" target="_blank">Ponderaciones ULL</a>
+<a class="btn secondary" href="https://www.ulpgc.es/sites/default/files/ArchivosULPGC/boulpgc/2025/20251114/ve_resolucion_ponderacion_pruebas_acceso_2026.pdf" rel="noopener" target="_blank">Ponderaciones ULPGC</a>
+</div>
+</div>
+</div></section>
+<section id="simulador"><div class="card">
+<h2>3 · Simula tu nota</h2>
+<p>La clave es separar <strong>tres cosas distintas</strong>: tu media final de Bachillerato, las notas de los cuatro exámenes obligatorios de la PAU y las materias PAU que pueden ayudarte a subir la nota de admisión.</p>
+<div class="notice" style="background:#eef6ff;border-color:#cfe4fb;color:#174a73">
+<strong>¿Qué nota va en cada sitio?</strong><br/>
+<span class="small" style="color:inherit">
+<strong>Media final de Bachillerato:</strong> la media de todo 1.º + 2.º de Bachillerato (sin Religión para este cálculo).<br/>
+<strong>PAU · Fase General:</strong> las notas que obtengas en los 4 exámenes obligatorios, todos sobre materias de 2.º de Bachillerato.<br/>
+<strong>Materias que ponderan:</strong> también son notas de exámenes PAU, no notas de clase.
+  </span>
+</div>
+<h3 style="margin-top:24px">A · Tu expediente de Bachillerato</h3>
+<div class="calc-grid" style="grid-template-columns:minmax(240px,1fr)">
+<label>Media final de Bachillerato · 1.º + 2.º
+  <input id="bachAvg" max="10" min="0" placeholder="Ej. 8,20" step=".01" type="number"/>
+<span class="tiny">Es la media final del expediente de Bachillerato, no una nota de la PAU.</span>
+</label>
+</div>
+<h3 style="margin-top:24px">B · Tus 4 exámenes obligatorios de la PAU</h3>
+<p class="small">La Fase General es la media de estos cuatro exámenes.</p>
+<div class="calc-grid">
+<label>PAU · Lengua Castellana y Literatura II
+  <input id="fg1" max="10" min="0" placeholder="Ej. 7,80" step=".01" type="number"/>
+</label>
+<label>PAU · Historia de España / Historia de la Filosofía
+  <input id="fg2" max="10" min="0" placeholder="Ej. 8,10" step=".01" type="number"/>
+</label>
+<label>PAU · Lengua Extranjera II
+  <input id="fg3" max="10" min="0" placeholder="Ej. 8,70" step=".01" type="number"/>
+</label>
+<label>Materia obligatoria de modalidad
+  <input id="fg4name" placeholder="Ej. Matemáticas II"/>
+</label>
+<label>Nota PAU de esa materia
+  <input id="fg4" max="10" min="0" placeholder="Ej. 8,90" step=".01" type="number"/>
+</label>
+</div>
+<div class="mini" style="margin-top:12px">
+<h3>¿Tu materia obligatoria de modalidad también pondera para el grado?</h3>
+<p class="small">Puede ocurrir. Por ejemplo, Matemáticas II puede formar parte de la Fase General y, además, sumar para la admisión si ese grado le asigna 0,1 o 0,2. <strong>No debes introducir otra nota distinta:</strong> es el mismo examen.</p>
+<label style="max-width:260px;display:block">Ponderación de esa materia
+    <select id="fg4w">
+<option value="0">No pondera</option>
+<option value=".1">0,1</option>
+<option value=".2">0,2</option>
+</select>
+</label>
+
+<div class="ponder-links-inline no-print">
+<span class="small"><strong>Comprueba antes la tabla oficial del grado:</strong></span>
+<div class="actions">
+<a class="btn secondary" href="https://www.ull.es/admision-becas/pau/ponderaciones-las-titulaciones-la-ull/" rel="noopener" target="_blank">📄 Ponderaciones ULL</a>
+<a class="btn secondary" href="https://www.ulpgc.es/sites/default/files/ArchivosULPGC/boulpgc/2025/20251114/ve_resolucion_ponderacion_pruebas_acceso_2026.pdf" rel="noopener" target="_blank">📄 Ponderaciones ULPGC</a>
+</div>
+</div>
+</div>
+<h3 style="margin-top:24px">C · Otras materias PAU que pueden subir tu admisión</h3>
+<p class="small">Introduce aquí otras materias de las que te examines y que ponderen para el grado. El simulador escogerá automáticamente las <strong>dos aportaciones más altas</strong> entre estas y, si corresponde, tu materia obligatoria de modalidad.</p>
+<div class="weight-grid">
+<label>Materia 1<input id="m1n" placeholder="Ej. Biología"/></label>
+<label>Nota PAU<input id="m1g" max="10" min="0" step=".01" type="number"/></label>
+<label>Pondera<select id="m1w"><option value="0">0</option><option value=".1">0,1</option><option value=".2">0,2</option></select></label>
+<label>Materia 2<input id="m2n" placeholder="Ej. Química"/></label>
+<label>Nota PAU<input id="m2g" max="10" min="0" step=".01" type="number"/></label>
+<label>Pondera<select id="m2w"><option value="0">0</option><option value=".1">0,1</option><option value=".2">0,2</option></select></label>
+<label>Materia 3<input id="m3n" placeholder="Ej. Física"/></label>
+<label>Nota PAU<input id="m3g" max="10" min="0" step=".01" type="number"/></label>
+<label>Pondera<select id="m3w"><option value="0">0</option><option value=".1">0,1</option><option value=".2">0,2</option></select></label>
+<label>Materia 4<input id="m4n" placeholder="Otra materia"/></label>
+<label>Nota PAU<input id="m4g" max="10" min="0" step=".01" type="number"/></label>
+<label>Pondera<select id="m4w"><option value="0">0</option><option value=".1">0,1</option><option value=".2">0,2</option></select></label>
+</div>
+<div class="actions no-print">
+<button id="calcBtn">Calcular</button>
+<button class="secondary" id="fillExample">Cargar ejemplo</button>
+<a class="btn secondary" href="https://www.gobiernodecanarias.org/educacion/web/bachillerato/pau/caracteristicas-prueba/" rel="noopener" target="_blank">Ver estructura oficial PAU Canarias</a>
+</div>
+<div aria-live="polite" class="calc-result" id="calcOut">
+<div class="score">—</div><strong>Introduce tus datos y pulsa Calcular.</strong>
+</div>
+</div></section>
+<section id="grados"><div class="card">
+<h2>4 · Grados, notas de corte y universidades</h2>
+<p>Busca grados, compara <strong>notas de corte</strong> y abre las páginas oficiales de <strong>ULL, ULPGC o universidades de toda España</strong>. El buscador de esta web permanece cerrado hasta que lo necesites.</p>
+<div class="degree-official-links">
+<div class="degree-link-card">
+<h3>🏝️ Universidades públicas canarias</h3>
+<p class="small">Consulta directamente la oferta y las notas de corte oficiales de ambas universidades.</p>
+<div class="actions no-print">
+<a class="btn secondary" href="https://www.ull.es/apps/guias/guias/" rel="noopener" target="_blank">Grados ULL</a>
+<a class="btn secondary" href="https://www.ull.es/admision-becas/pau/notas-de-corte/" rel="noopener" target="_blank">Notas de corte ULL</a>
+<a class="btn secondary" href="https://sie.ulpgc.es/estudia-en-la-ulpgc/oferta-academica/oferta-academica-grados-masteres-doctorados" rel="noopener" target="_blank">Grados ULPGC</a>
+<a class="btn secondary" href="https://sie.ulpgc.es/notascorte" rel="noopener" target="_blank">Notas de corte ULPGC</a>
+</div>
+</div>
+<div class="degree-link-card">
+<h3>🇪🇸 ¿Quieres estudiar fuera de Canarias?</h3>
+<p class="small"><strong>QEDU</strong>, del Ministerio, permite buscar titulaciones de toda España y comparar nota de corte, plazas, modalidad, precio y otros datos.</p>
+<div class="actions no-print">
+<a class="btn" href="https://www.ciencia.gob.es/Universidades/QEDU.html" rel="noopener" target="_blank">Abrir QEDU · toda España</a>
+</div>
+<p class="tiny">Después verifica siempre la admisión en la web oficial de la universidad que elijas.</p>
+</div>
+</div>
+<details class="degree-collapsible" id="degreeDetails">
+<summary>🎓 Abrir buscador de grados y notas de corte</summary>
+<div class="degree-collapsible-body">
+<p class="small"><strong>ULPGC:</strong> notas de corte oficiales del cupo general 2026-27 y referencia 2025-26 cuando está disponible. <strong>ULL:</strong> catálogo actual de grados con acceso directo a sus tablas oficiales de cortes y ponderaciones.</p>
+<div class="degree-tools no-print">
+<input id="degreeSearch" placeholder="Buscar: medicina, informática, magisterio…" type="search"/>
+<select id="degreeUni"><option value="">ULL + ULPGC</option><option>ULL</option><option>ULPGC</option></select>
+<select id="degreeBranch"><option value="">Todas las ramas</option></select>
+<select id="degreeCut"><option value="">Cualquier corte</option><option value="10">≥ 10</option><option value="11">≥ 11</option><option value="12">≥ 12</option></select>
+</div>
+<div class="filter-status" id="degreeStatus"></div>
+<div class="degree-grid" id="degreeGrid"></div>
+<div class="notice"><strong>Qué significa la nota de corte:</strong> es la nota de admisión de la última persona que obtuvo plaza en ese curso y cupo. Puede subir o bajar cada año; superar el corte anterior no garantiza plaza futura.</div>
+</div>
+</details>
+<p class="small" style="margin-top:10px">Pulsa para abrirlo cuando quieras comparar carreras; al cerrarlo vuelve a ocupar solo una línea.</p>
+</div></section>
+<section class="bbva-section" id="empleabilidad"><div class="card">
+<div class="urank-preview">
+<span class="bbva-updated">Fundación BBVA–Ivie · U-Ranking 2026</span>
+<h2>Inserción laboral: algunos datos para comparar</h2>
+<p>U-Ranking compara <strong>111 campos de estudio</strong> mediante un <strong>índice sintético de inserción laboral</strong>. Ese índice combina con el mismo peso <strong>empleo, adecuación del puesto al nivel universitario e ingresos</strong>. Aquí tienes una vista rápida por grandes ámbitos; abre el ranking completo para comparar carreras concretas.</p>
+<div class="urank-preview-grid">
+<div class="urank-mini">
+<span>🩺 Salud</span>
+<strong>100 → 89,8</strong>
+<small>Medicina 100,0 · Enfermería 89,8</small>
+</div>
+<div class="urank-mini">
+<span>⚙️ Ingenierías</span>
+<strong>84,7 → 82,5</strong>
+<small>Telecom 84,7 · Informática 82,5 · Industriales 82,5</small>
+</div>
+<div class="urank-mini">
+<span>📈 Económicas y empresa</span>
+<strong>64,2 → 55,8</strong>
+<small>Economía 64,2 · ADE 63,9 · Finanzas y Contabilidad 55,8</small>
+</div>
+<div class="urank-mini">
+<span>📚 Humanidades</span>
+<strong>64,4 → 56,8</strong>
+<small>Filosofía 64,4 · Humanidades 63,0 · Historia 56,8</small>
+</div>
+</div>
+<p class="small urank-preview-note"><strong>Importante:</strong> estos valores son ejemplos de campos concretos dentro de cada rama, <strong>no una media de toda la rama</strong>. El índice sintético combina empleo, adecuación del puesto al nivel universitario e ingresos. Los datos corresponden a titulados de 2019-20 observados cuatro años después.</p>
+</div>
+<details class="uranking-collapsible" id="urankingDetails">
+<summary>📊 Ver ranking completo de los 111 campos</summary>
+<div class="uranking-frame-wrap">
+<iframe id="urankingFrame" loading="lazy" title="U-Ranking 2026 interactivo"></iframe>
+</div>
+</details><p class="small" style="margin-top:10px">Ábrelo solo cuando quieras buscar una carrera concreta, filtrar o ordenar por índice sintético, empleo, adecuación, ingresos o número de egresados.</p><div class="actions no-print"><a class="btn secondary" href="https://www.u-ranking.es/pdf/NP_U-Ranking2026_11062026.pdf" rel="noopener" target="_blank">Abrir estudio original</a></div></div></section>
+<script id="urankingEmbeddedData" type="application/octet-stream">PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVzIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPgo8bWV0YSBuYW1lPSJkZXNjcmlwdGlvbiIgY29udGVudD0iVGFibGEgaW50ZXJhY3RpdmEgVS1SYW5raW5nIDIwMjYgZGUgaW5zZXJjacOzbiBsYWJvcmFsIHBvciBjYW1wb3MgZGUgZXN0dWRpby4iPgo8dGl0bGU+VS1SYW5raW5nIDIwMjYgwrcgSW5zZXJjacOzbiBsYWJvcmFsIHBvciBjYW1wb3MgZGUgZXN0dWRpbzwvdGl0bGU+CjxzdHlsZT4KOnJvb3R7LS1iZzojZjVmNWY3Oy0tY2FyZDojZmZmOy0taW5rOiMxZDFkMWY7LS1tdXRlZDojNmU2ZTczOy0tYmx1ZTojMDA3MWUzOy0tZ3JlZW46IzI0OGEzZDstLWxpbmU6I2QyZDJkNzstLXNoYWRvdzowIDE4cHggNTVweCByZ2JhKDAsMCwwLC4wNyl9Cip7Ym94LXNpemluZzpib3JkZXItYm94fWh0bWx7c2Nyb2xsLWJlaGF2aW9yOnNtb290aH0KYm9keXttYXJnaW46MDtiYWNrZ3JvdW5kOnZhcigtLWJnKTtjb2xvcjp2YXIoLS1pbmspO2ZvbnQtZmFtaWx5Oi1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LCJTRiBQcm8gRGlzcGxheSIsIlNlZ29lIFVJIixSb2JvdG8sQXJpYWwsc2Fucy1zZXJpZjtsaW5lLWhlaWdodDoxLjV9Ci53cmFwe21heC13aWR0aDoxMjIwcHg7bWFyZ2luOmF1dG87cGFkZGluZzoyNnB4IDE2cHggNjBweH0KLmhlcm97YmFja2dyb3VuZDojZmZmO2JvcmRlci1yYWRpdXM6MzBweDtwYWRkaW5nOmNsYW1wKDI0cHgsNHZ3LDQycHgpO2JveC1zaGFkb3c6dmFyKC0tc2hhZG93KTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMCwwLDAsLjA1NSk7bWFyZ2luLWJvdHRvbToxOHB4fQouZXllYnJvd3tkaXNwbGF5OmlubGluZS1mbGV4O3BhZGRpbmc6N3B4IDExcHg7Ym9yZGVyLXJhZGl1czo5OTlweDtiYWNrZ3JvdW5kOiNlYWY3ZWY7Y29sb3I6IzIyNmIzZDtmb250LXNpemU6LjhyZW07Zm9udC13ZWlnaHQ6NzUwfQpoMXtmb250LXNpemU6Y2xhbXAoMi40cmVtLDZ2dyw0LjhyZW0pO2xpbmUtaGVpZ2h0Oi45NjtsZXR0ZXItc3BhY2luZzotLjA0NWVtO21hcmdpbjoxNnB4IDAgMTJweH0KaDJ7Zm9udC1zaXplOmNsYW1wKDEuNXJlbSwzdncsMi4ycmVtKTttYXJnaW46MCAwIDEwcHh9aDN7bWFyZ2luOi4xcmVtIDAgLjRyZW19Ci5sZWFke2ZvbnQtc2l6ZToxLjA4cmVtO2NvbG9yOnZhcigtLW11dGVkKTttYXgtd2lkdGg6OTgwcHh9Ci5pbmRleGJveHttYXJnaW4tdG9wOjE4cHg7cGFkZGluZzoxOHB4O2JvcmRlci1yYWRpdXM6MjJweDtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxNDVkZWcsI2VlZjhmMiwjZjhmYmZmKTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMzYsMTM4LDYxLC4xNCl9Ci5pbmRleGdyaWR7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoMyxtaW5tYXgoMCwxZnIpKTtnYXA6MTBweDttYXJnaW4tdG9wOjEycHh9Ci5pbmRleGl0ZW17cGFkZGluZzoxNHB4O2JvcmRlci1yYWRpdXM6MThweDtiYWNrZ3JvdW5kOiNmZmY7Ym9yZGVyOjFweCBzb2xpZCByZ2JhKDAsMCwwLC4wNil9LmluZGV4aXRlbSBie2Rpc3BsYXk6YmxvY2s7bWFyZ2luLWJvdHRvbTozcHh9Ci5ub3Rle21hcmdpbi10b3A6MTJweDtmb250LXNpemU6LjlyZW07Y29sb3I6dmFyKC0tbXV0ZWQpfQoucGFuZWx7YmFja2dyb3VuZDojZmZmO2JvcmRlci1yYWRpdXM6MzBweDtwYWRkaW5nOmNsYW1wKDE4cHgsM3Z3LDMwcHgpO2JveC1zaGFkb3c6dmFyKC0tc2hhZG93KTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMCwwLDAsLjA1NSl9Ci5jb250cm9sc3tkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOm1pbm1heCgyMjBweCwxLjRmcikgcmVwZWF0KDMsbWlubWF4KDE1MHB4LC43ZnIpKTtnYXA6OXB4O21hcmdpbjoxNXB4IDB9CmlucHV0LHNlbGVjdCxidXR0b257Zm9udDppbmhlcml0O2ZvbnQtc2l6ZToxNnB4O2JvcmRlcjoxcHggc29saWQgcmdiYSgwLDAsMCwuMTIpO2JvcmRlci1yYWRpdXM6MTRweDtiYWNrZ3JvdW5kOiNmZmY7Y29sb3I6dmFyKC0taW5rKTtwYWRkaW5nOjExcHggMTJweDttaW4taGVpZ2h0OjQ0cHh9CmJ1dHRvbntjdXJzb3I6cG9pbnRlcjtmb250LXdlaWdodDo3MDB9YnV0dG9uLmFjdGl2ZXtiYWNrZ3JvdW5kOiMxZDFkMWY7Y29sb3I6I2ZmZn0KLnNvcnRiYXJ7ZGlzcGxheTpmbGV4O2dhcDo3cHg7ZmxleC13cmFwOndyYXA7bWFyZ2luOjEwcHggMCAxNHB4fS5zb3J0YmFyIGJ1dHRvbntwYWRkaW5nOjhweCAxMnB4O2ZvbnQtc2l6ZTouODRyZW07bWluLWhlaWdodDozOHB4fQouc3RhdHN7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoNCxtaW5tYXgoMCwxZnIpKTtnYXA6OXB4O21hcmdpbjoxMnB4IDB9Ci5zdGF0e2JhY2tncm91bmQ6I2ZhZmFmYTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMCwwLDAsLjA2KTtib3JkZXItcmFkaXVzOjE4cHg7cGFkZGluZzoxM3B4fS5zdGF0IHN0cm9uZ3tkaXNwbGF5OmJsb2NrO2ZvbnQtc2l6ZToxLjM1cmVtfQoudGFibGV3cmFwe292ZXJmbG93OmF1dG87Ym9yZGVyOjFweCBzb2xpZCByZ2JhKDAsMCwwLC4wNyk7Ym9yZGVyLXJhZGl1czoyMHB4Oy13ZWJraXQtb3ZlcmZsb3ctc2Nyb2xsaW5nOnRvdWNofQp0YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTttaW4td2lkdGg6MTAzMHB4O2JhY2tncm91bmQ6I2ZmZn10aCx0ZHtwYWRkaW5nOjExcHggMTJweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCByZ2JhKDAsMCwwLC4wNik7dmVydGljYWwtYWxpZ246bWlkZGxlfXRoe2JhY2tncm91bmQ6I2ZhZmFmYTtwb3NpdGlvbjpzdGlja3k7dG9wOjA7ei1pbmRleDoyO3RleHQtYWxpZ246bGVmdH0KdGggYnV0dG9ue2FsbDp1bnNldDtjdXJzb3I6cG9pbnRlcjtmb250LXdlaWdodDo3NTA7bGluZS1oZWlnaHQ6MS4yfXRoIGJ1dHRvbjpob3Zlcnt0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lfQp0ZC5udW0sdGgubnVte3RleHQtYWxpZ246cmlnaHR9dGJvZHkgdHI6aG92ZXJ7YmFja2dyb3VuZDojZjhmYmZmfQoucmFua3tmb250LXdlaWdodDo4MDA7Y29sb3I6IzU1NX0uc3ludGh7Zm9udC13ZWlnaHQ6ODUwO2NvbG9yOiMwYTZlM2F9Ci5iYXJ7aGVpZ2h0OjdweDtiYWNrZ3JvdW5kOiNlY2VjZWY7Ym9yZGVyLXJhZGl1czo5OXB4O292ZXJmbG93OmhpZGRlbjttYXJnaW4tdG9wOjVweDttaW4td2lkdGg6OTBweH0uYmFyPnNwYW57ZGlzcGxheTpibG9jaztoZWlnaHQ6MTAwJTtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCg5MGRlZywjMzRjNzU5LCMwMDcxZTMpO2JvcmRlci1yYWRpdXM6OTlweH0KLmZvb3RlcnttYXJnaW4tdG9wOjE0cHg7cGFkZGluZzoxNHB4IDE2cHg7Ym9yZGVyLXJhZGl1czoxOHB4O2JhY2tncm91bmQ6I2Y3ZjdmOTtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOi44OHJlbX0KLmFjdGlvbnN7ZGlzcGxheTpmbGV4O2dhcDo4cHg7ZmxleC13cmFwOndyYXA7bWFyZ2luLXRvcDoxMnB4fWEuYnRue2Rpc3BsYXk6aW5saW5lLWZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7bWluLWhlaWdodDo0MnB4O3BhZGRpbmc6MTBweCAxNXB4O2JvcmRlci1yYWRpdXM6OTk5cHg7Ym9yZGVyOjFweCBzb2xpZCByZ2JhKDAsMCwwLC4xKTtjb2xvcjojMWQxZDFmO3RleHQtZGVjb3JhdGlvbjpub25lO2ZvbnQtd2VpZ2h0OjcwMDtiYWNrZ3JvdW5kOiNmZmZ9Ci5tb2JpbGVoaW50e2Rpc3BsYXk6bm9uZTtmb250LXNpemU6LjhyZW07Y29sb3I6dmFyKC0tbXV0ZWQpO21hcmdpbjo3cHggMH0KQG1lZGlhKG1heC13aWR0aDo5MDBweCl7LmNvbnRyb2xze2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMWZyfS5zdGF0c3tncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyIDFmcn0uaW5kZXhncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9fQpAbWVkaWEobWF4LXdpZHRoOjYyMHB4KXsuY29udHJvbHN7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmcn0uc3RhdHN7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmciAxZnJ9Lm1vYmlsZWhpbnR7ZGlzcGxheTpibG9ja30ud3JhcHtwYWRkaW5nOjE0cHggMTBweCAzNnB4fS5oZXJvLC5wYW5lbHtib3JkZXItcmFkaXVzOjI0cHh9fQpAbWVkaWEgcHJpbnR7LmNvbnRyb2xzLC5zb3J0YmFyLC5hY3Rpb25ze2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9Ym9keXtiYWNrZ3JvdW5kOiNmZmZ9Lmhlcm8sLnBhbmVse2JveC1zaGFkb3c6bm9uZX19Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxkaXYgY2xhc3M9IndyYXAiPgo8c2VjdGlvbiBjbGFzcz0iaGVybyI+CjxzcGFuIGNsYXNzPSJleWVicm93Ij5GdW5kYWNpw7NuIEJCVkHigJNJdmllIMK3IFUtUmFua2luZyAyMDI2PC9zcGFuPgo8aDE+SW5zZXJjacOzbiBsYWJvcmFsIHBvciBjYW1wb3MgZGUgZXN0dWRpbzwvaDE+CjxwIGNsYXNzPSJsZWFkIj5UYWJsYSBpbnRlcmFjdGl2YSBkZSBsb3MgPHN0cm9uZz4xMTEgY2FtcG9zIGRlIGVzdHVkaW88L3N0cm9uZz4gZGVsIGFuZXhvIGRlIFUtUmFua2luZyAyMDI2LiBMb3MgZGF0b3MgY29ycmVzcG9uZGVuIGEgZ3JhZHVhZG9zIGRlIGxhIGNvaG9ydGUgMjAxOS0yMCBvYnNlcnZhZG9zIGN1YXRybyBhw7FvcyBkZXNwdcOpcy48L3A+Cgo8ZGl2IGNsYXNzPSJpbmRleGJveCI+CjxoMj7Cv1F1w6kgZXMgZWwgw61uZGljZSBzaW50w6l0aWNvPzwvaDI+CjxwPkVsIDxzdHJvbmc+w61uZGljZSBzaW50w6l0aWNvIGRlIGluc2VyY2nDs24gbGFib3JhbDwvc3Ryb25nPiBlcyBlbCBpbmRpY2Fkb3IgZ2xvYmFsIGNvbiBlbCBxdWUgVS1SYW5raW5nIG9yZGVuYSBsb3MgMTExIGNhbXBvcy4gPHN0cm9uZz5ObyBlcyB1bmEgdGFzYSBkZSBlbXBsZW88L3N0cm9uZz4gbmkgdW4gc2FsYXJpby4gUmVzdW1lIGNvbmp1bnRhbWVudGUgdHJlcyBkaW1lbnNpb25lczo8L3A+CjxkaXYgY2xhc3M9ImluZGV4Z3JpZCI+CiA8ZGl2IGNsYXNzPSJpbmRleGl0ZW0iPjxiPjEvMyDCtyBBY2Nlc28gYWwgZW1wbGVvPC9iPjxzcGFuPlRhc2EgZGUgYWZpbGlhY2nDs24gbWVkaWEgYSBsYSBTZWd1cmlkYWQgU29jaWFsLjwvc3Bhbj48L2Rpdj4KIDxkaXYgY2xhc3M9ImluZGV4aXRlbSI+PGI+MS8zIMK3IEFkZWN1YWNpw7NuIGRlbCBlbXBsZW88L2I+PHNwYW4+UG9yY2VudGFqZSBjb24gdW4gcHVlc3RvIGFjb3JkZSBhbCBuaXZlbCBkZSBmb3JtYWNpw7NuIHVuaXZlcnNpdGFyaWEuPC9zcGFuPjwvZGl2PgogPGRpdiBjbGFzcz0iaW5kZXhpdGVtIj48Yj4xLzMgwrcgSW5ncmVzb3M8L2I+PHNwYW4+QmFzZSBtZWRpYSBhbnVhbCBkZSBjb3RpemFjacOzbiBkZSBhc2FsYXJpYWRvcyBhIHRpZW1wbyBjb21wbGV0by48L3NwYW4+PC9kaXY+CjwvZGl2Pgo8cCBjbGFzcz0ibm90ZSI+VS1SYW5raW5nIG5vcm1hbGl6YSBjYWRhIHVubyBkZSBsb3MgdHJlcyBpbmRpY2Fkb3JlcyByZXNwZWN0byBhIGxhIDxzdHJvbmc+bWVkaWFuYSBkZSBsb3MgMTExIGNhbXBvczwvc3Ryb25nPiB5IGxvcyBjb21iaW5hIG1lZGlhbnRlIHVuYSA8c3Ryb25nPm1lZGlhIGdlb23DqXRyaWNhPC9zdHJvbmc+LCBvdG9yZ2FuZG8gZWwgbWlzbW8gcGVzbyAoMS8zKSBhIGNhZGEgZGltZW5zacOzbi4gUG9yIGVzbyB1bmEgY2FycmVyYSBwdWVkZSB0ZW5lciBtdWNoYSBhZmlsaWFjacOzbiBwZXJvIHVuIMOtbmRpY2Ugc2ludMOpdGljbyBtZW5vciBzaSBzdSBhanVzdGUgcHJvZmVzaW9uYWwgbyBzdXMgaW5ncmVzb3Mgc29uIG3DoXMgYmFqb3MuPC9wPgo8L2Rpdj4KPC9zZWN0aW9uPgoKPHNlY3Rpb24gY2xhc3M9InBhbmVsIj4KPGgyPkV4cGxvcmEgeSBvcmRlbmEgbGEgdGFibGE8L2gyPgo8ZGl2IGNsYXNzPSJjb250cm9scyI+CiA8aW5wdXQgaWQ9InEiIHR5cGU9InNlYXJjaCIgcGxhY2Vob2xkZXI9IkJ1c2NhciBjYW1wbzogbWVkaWNpbmEsIGluZm9ybcOhdGljYSwgZGVyZWNob+KApiI+CiA8c2VsZWN0IGlkPSJ0b3AiPgogIDxvcHRpb24gdmFsdWU9IjExMSI+VG9kb3MgbG9zIGNhbXBvczwvb3B0aW9uPgogIDxvcHRpb24gdmFsdWU9IjEwIj5Ub3AgMTA8L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSIyNSI+VG9wIDI1PC9vcHRpb24+CiAgPG9wdGlvbiB2YWx1ZT0iNTAiPlRvcCA1MDwvb3B0aW9uPgogPC9zZWxlY3Q+CiA8c2VsZWN0IGlkPSJtaW5JbmRleCI+CiAgPG9wdGlvbiB2YWx1ZT0iMCI+Q3VhbHF1aWVyIMOtbmRpY2U8L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSI4MCI+w41uZGljZSDiiaUgODA8L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSI3MCI+w41uZGljZSDiiaUgNzA8L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSI2MCI+w41uZGljZSDiiaUgNjA8L29wdGlvbj4KIDwvc2VsZWN0PgogPHNlbGVjdCBpZD0ibWluQWZmIj4KICA8b3B0aW9uIHZhbHVlPSIwIj5DdWFscXVpZXIgYWZpbGlhY2nDs248L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSI5MCI+QWZpbGlhY2nDs24g4omlIDkwICU8L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSI4MCI+QWZpbGlhY2nDs24g4omlIDgwICU8L29wdGlvbj4KICA8b3B0aW9uIHZhbHVlPSI3MCI+QWZpbGlhY2nDs24g4omlIDcwICU8L29wdGlvbj4KIDwvc2VsZWN0Pgo8L2Rpdj4KCjxkaXYgY2xhc3M9InNvcnRiYXIiPgogPGJ1dHRvbiBjbGFzcz0iYWN0aXZlIiBkYXRhLXNvcnQ9InJhbmsiIGRhdGEtZGlyPSJhc2MiPlJhbmtpbmcg4oaRPC9idXR0b24+CiA8YnV0dG9uIGRhdGEtc29ydD0ic3ludGhldGljIiBkYXRhLWRpcj0iZGVzYyI+w41uZGljZSBzaW50w6l0aWNvIOKGkzwvYnV0dG9uPgogPGJ1dHRvbiBkYXRhLXNvcnQ9ImFmZmlsaWF0aW9uIiBkYXRhLWRpcj0iZGVzYyI+QWZpbGlhY2nDs24g4oaTPC9idXR0b24+CiA8YnV0dG9uIGRhdGEtc29ydD0iZml0IiBkYXRhLWRpcj0iZGVzYyI+QWRlY3VhY2nDs24g4oaTPC9idXR0b24+CiA8YnV0dG9uIGRhdGEtc29ydD0iYmFzZSIgZGF0YS1kaXI9ImRlc2MiPkNvdGl6YWNpw7NuIOKGkzwvYnV0dG9uPgogPGJ1dHRvbiBkYXRhLXNvcnQ9ImdyYWR1YXRlcyIgZGF0YS1kaXI9ImRlc2MiPkVncmVzYWRvcyDihpM8L2J1dHRvbj4KPC9kaXY+Cgo8ZGl2IGNsYXNzPSJzdGF0cyI+CiA8ZGl2IGNsYXNzPSJzdGF0Ij48c3Ryb25nIGlkPSJjb3VudCI+MTExPC9zdHJvbmc+PHNwYW4+Y2FtcG9zIG1vc3RyYWRvczwvc3Bhbj48L2Rpdj4KIDxkaXYgY2xhc3M9InN0YXQiPjxzdHJvbmcgaWQ9ImJlc3RJbmRleCI+MTAwLDA8L3N0cm9uZz48c3Bhbj5tZWpvciDDrW5kaWNlIHNpbnTDqXRpY288L3NwYW4+PC9kaXY+CiA8ZGl2IGNsYXNzPSJzdGF0Ij48c3Ryb25nIGlkPSJiZXN0QWZmIj45Niw2ICU8L3N0cm9uZz48c3Bhbj5tYXlvciBhZmlsaWFjacOzbiB2aXNpYmxlPC9zcGFuPjwvZGl2PgogPGRpdiBjbGFzcz0ic3RhdCI+PHN0cm9uZyBpZD0iYmVzdEJhc2UiPjQ0LjE1MyDigqw8L3N0cm9uZz48c3Bhbj5tYXlvciBiYXNlIHZpc2libGU8L3NwYW4+PC9kaXY+CjwvZGl2PgoKPHAgY2xhc3M9Im1vYmlsZWhpbnQiPuKGkCBEZXNsaXphIGhvcml6b250YWxtZW50ZSBwYXJhIHZlciB0b2RhcyBsYXMgY29sdW1uYXMg4oaSPC9wPgo8ZGl2IGNsYXNzPSJ0YWJsZXdyYXAiPgo8dGFibGU+Cjx0aGVhZD4KPHRyPgogPHRoIGNsYXNzPSJudW0iPjxidXR0b24gZGF0YS1zb3J0PSJyYW5rIiBkYXRhLWRpcj0iYXNjIj4jIOKGlTwvYnV0dG9uPjwvdGg+CiA8dGg+PGJ1dHRvbiBkYXRhLXNvcnQ9ImZpZWxkIiBkYXRhLWRpcj0iYXNjIj5DYW1wbyBkZSBlc3R1ZGlvIOKGlTwvYnV0dG9uPjwvdGg+CiA8dGggY2xhc3M9Im51bSI+PGJ1dHRvbiBkYXRhLXNvcnQ9ImdyYWR1YXRlcyIgZGF0YS1kaXI9ImRlc2MiPkVncmVzYWRvcyDihpU8L2J1dHRvbj48L3RoPgogPHRoIGNsYXNzPSJudW0iPjxidXR0b24gZGF0YS1zb3J0PSJncmFkdWF0ZXNfcGN0IiBkYXRhLWRpcj0iZGVzYyI+JSBlZ3Jlc2Fkb3Mg4oaVPC9idXR0b24+PC90aD4KIDx0aCBjbGFzcz0ibnVtIj48YnV0dG9uIGRhdGEtc29ydD0iYWZmaWxpYXRpb24iIGRhdGEtZGlyPSJkZXNjIj5BZmlsaWFjacOzbiBtZWRpYSDihpU8L2J1dHRvbj48L3RoPgogPHRoIGNsYXNzPSJudW0iPjxidXR0b24gZGF0YS1zb3J0PSJmaXQiIGRhdGEtZGlyPSJkZXNjIj5BZGVjdWFjacOzbiBlc3R1ZGlvcy1lbXBsZW8g4oaVPC9idXR0b24+PC90aD4KIDx0aCBjbGFzcz0ibnVtIj48YnV0dG9uIGRhdGEtc29ydD0iYmFzZSIgZGF0YS1kaXI9ImRlc2MiPkJhc2UgbWVkaWEgY290aXphY2nDs24g4oaVPC9idXR0b24+PC90aD4KIDx0aCBjbGFzcz0ibnVtIj48YnV0dG9uIGRhdGEtc29ydD0ic3ludGhldGljIiBkYXRhLWRpcj0iZGVzYyI+w41uZGljZSBzaW50w6l0aWNvIOKGlTwvYnV0dG9uPjwvdGg+CjwvdHI+CjwvdGhlYWQ+Cjx0Ym9keSBpZD0iYm9keSI+PC90Ym9keT4KPC90YWJsZT4KPC9kaXY+Cgo8ZGl2IGNsYXNzPSJmb290ZXIiPgo8c3Ryb25nPkPDs21vIGxlZXIgbGEgYmFzZSBtZWRpYSBkZSBjb3RpemFjacOzbjo8L3N0cm9uZz4gZXMgbGEgYmFzZSBhbnVhbCBkZSBjb3RpemFjacOzbiBkZSBsb3MgZ3JhZHVhZG9zIHF1ZSB0cmFiYWphbiBwb3IgY3VlbnRhIGFqZW5hIGNvbiBjb250cmF0byBhIHRpZW1wbyBjb21wbGV0by4gVS1SYW5raW5nIGxhIHV0aWxpemEgY29tbyBhcHJveGltYWNpw7NuIGFsIG5pdmVsIHNhbGFyaWFsLCBwZXJvIDxzdHJvbmc+bm8gZXF1aXZhbGUgZXhhY3RhbWVudGUgYSBzYWxhcmlvIGJydXRvIGFudWFsPC9zdHJvbmc+Lgo8ZGl2IGNsYXNzPSJhY3Rpb25zIj4KIDxhIGNsYXNzPSJidG4iIGhyZWY9Imh0dHBzOi8vd3d3LnUtcmFua2luZy5lcy9wZGYvTlBfVS1SYW5raW5nMjAyNl8xMTA2MjAyNi5wZGYiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj5BYnJpciBQREYgb3JpZ2luYWw8L2E+CiA8YSBjbGFzcz0iYnRuIiBocmVmPSJodHRwczovL3d3dy51LXJhbmtpbmcuZXMvaW5zZXJjaW9uLWxhYm9yYWwiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj5NZXRvZG9sb2fDrWEgVS1SYW5raW5nPC9hPgo8L2Rpdj4KPC9kaXY+Cjwvc2VjdGlvbj4KPC9kaXY+Cgo8c2NyaXB0Pgpjb25zdCBkYXRhPVt7InJhbmsiOiAxLCAiZmllbGQiOiAiTWVkaWNpbmEiLCAiZ3JhZHVhdGVzIjogNjYwMCwgImdyYWR1YXRlc19wY3QiOiAzLjIsICJhZmZpbGlhdGlvbiI6IDk1LjMsICJmaXQiOiA5OS43LCAiYmFzZSI6IDQ0MTUzLjQsICJzeW50aGV0aWMiOiAxMDAuMH0sIHsicmFuayI6IDIsICJmaWVsZCI6ICJFbmZlcm1lcsOtYSIsICJncmFkdWF0ZXMiOiAxMDU4NywgImdyYWR1YXRlc19wY3QiOiA1LjEsICJhZmZpbGlhdGlvbiI6IDg0LjMsICJmaXQiOiA5Ny42LCAiYmFzZSI6IDM2OTE0LjQsICJzeW50aGV0aWMiOiA4OS44fSwgeyJyYW5rIjogMywgImZpZWxkIjogIkluZ2VuaWVyw61hIGRlIGNvbXB1dGFkb3JlcyIsICJncmFkdWF0ZXMiOiAxNjEsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA5My42LCAiZml0IjogNzIuOSwgImJhc2UiOiA0MzQ5NS40LCAic3ludGhldGljIjogODkuMX0sIHsicmFuayI6IDQsICJmaWVsZCI6ICJPZG9udG9sb2fDrWEiLCAiZ3JhZHVhdGVzIjogMTc4MiwgImdyYWR1YXRlc19wY3QiOiAwLjksICJhZmZpbGlhdGlvbiI6IDc1LjUsICJmaXQiOiA5Ni41LCAiYmFzZSI6IDM3MTQ5LjYsICJzeW50aGV0aWMiOiA4Ni40fSwgeyJyYW5rIjogNSwgImZpZWxkIjogIkluZ2VuaWVyw61hIGRlIG9yZ2FuaXphY2nDs24gaW5kdXN0cmlhbCIsICJncmFkdWF0ZXMiOiAxMDc3LCAiZ3JhZHVhdGVzX3BjdCI6IDAuNSwgImFmZmlsaWF0aW9uIjogODguMiwgImZpdCI6IDc3LjMsICJiYXNlIjogMzkxODguNSwgInN5bnRoZXRpYyI6IDg2LjF9LCB7InJhbmsiOiA2LCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgY2l2aWwiLCAiZ3JhZHVhdGVzIjogMTIyMiwgImdyYWR1YXRlc19wY3QiOiAwLjYsICJhZmZpbGlhdGlvbiI6IDg2LjAsICJmaXQiOiA4NC44LCAiYmFzZSI6IDM1NjY3LjUsICJzeW50aGV0aWMiOiA4NS4zfSwgeyJyYW5rIjogNywgImZpZWxkIjogIkluZ2VuaWVyw61hIGRlIHRlbGVjb211bmljYWNpw7NuIiwgImdyYWR1YXRlcyI6IDE2NzEsICJncmFkdWF0ZXNfcGN0IjogMC44LCAiYWZmaWxpYXRpb24iOiA4Ni4xLCAiZml0IjogNzcuNCwgImJhc2UiOiAzODI3MC42LCAic3ludGhldGljIjogODQuN30sIHsicmFuayI6IDgsICJmaWVsZCI6ICJGYXJtYWNpYSIsICJncmFkdWF0ZXMiOiAyOTM4LCAiZ3JhZHVhdGVzX3BjdCI6IDEuNCwgImFmZmlsaWF0aW9uIjogODUuMSwgImZpdCI6IDg2LjcsICJiYXNlIjogMzQxNTQuOCwgInN5bnRoZXRpYyI6IDg0LjR9LCB7InJhbmsiOiA5LCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgZWzDqWN0cmljYSIsICJncmFkdWF0ZXMiOiA5NTIsICJncmFkdWF0ZXNfcGN0IjogMC41LCAiYWZmaWxpYXRpb24iOiA4OS4zLCAiZml0IjogNzguNCwgImJhc2UiOiAzNTk3Mi40LCAic3ludGhldGljIjogODQuNH0sIHsicmFuayI6IDEwLCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgZGUgbGEgZW5lcmfDrWEiLCAiZ3JhZHVhdGVzIjogNDU0LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogODUuNiwgImZpdCI6IDgwLjQsICJiYXNlIjogMzY0MDIuNSwgInN5bnRoZXRpYyI6IDg0LjJ9LCB7InJhbmsiOiAxMSwgImZpZWxkIjogIkluZ2VuaWVyw61hIGFlcm9uw6F1dGljYSIsICJncmFkdWF0ZXMiOiAxMTIxLCAiZ3JhZHVhdGVzX3BjdCI6IDAuNSwgImFmZmlsaWF0aW9uIjogNzQuOSwgImZpdCI6IDg2LjksICJiYXNlIjogMzgwMzQuMiwgInN5bnRoZXRpYyI6IDgzLjl9LCB7InJhbmsiOiAxMiwgImZpZWxkIjogIkluZ2VuaWVyw61hIGVsZWN0csOzbmljYSBpbmR1c3RyaWFsIHkgYXV0b23DoXRpY2EiLCAiZ3JhZHVhdGVzIjogMTk4MiwgImdyYWR1YXRlc19wY3QiOiAxLjAsICJhZmZpbGlhdGlvbiI6IDg2LjYsICJmaXQiOiA3OC4zLCAiYmFzZSI6IDM2MDEwLjIsICJzeW50aGV0aWMiOiA4My41fSwgeyJyYW5rIjogMTMsICJmaWVsZCI6ICJJbmdlbmllcsOtYSBlbiBlbGVjdHLDs25pY2EiLCAiZ3JhZHVhdGVzIjogNTA5LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogODguNywgImZpdCI6IDcyLjQsICJiYXNlIjogMzc5NjMuMCwgInN5bnRoZXRpYyI6IDgzLjV9LCB7InJhbmsiOiAxNCwgImZpZWxkIjogIkluZ2VuaWVyw61hIGRlIG1pbmFzIHkgZW5lcmfDrWEiLCAiZ3JhZHVhdGVzIjogMjU0LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMSwgImFmZmlsaWF0aW9uIjogODguNywgImZpdCI6IDc0LjAsICJiYXNlIjogMzY4MjkuOCwgInN5bnRoZXRpYyI6IDgzLjJ9LCB7InJhbmsiOiAxNSwgImZpZWxkIjogIkRlc2Fycm9sbG8gZGUgc29mdHdhcmUgeSBkZSBhcGxpY2FjaW9uZXMiLCAiZ3JhZHVhdGVzIjogNTEzLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogOTAuMiwgImZpdCI6IDY4LjYsICJiYXNlIjogMzkwMDIuOSwgInN5bnRoZXRpYyI6IDgzLjJ9LCB7InJhbmsiOiAxNiwgImZpZWxkIjogIk1hdGVtw6F0aWNhcyIsICJncmFkdWF0ZXMiOiAxMzA5LCAiZ3JhZHVhdGVzX3BjdCI6IDAuNiwgImFmZmlsaWF0aW9uIjogODUuMSwgImZpdCI6IDc4LjAsICJiYXNlIjogMzYxMzkuNiwgInN5bnRoZXRpYyI6IDgzLjB9LCB7InJhbmsiOiAxNywgImZpZWxkIjogIkluZ2VuaWVyw61hIGVuIHRlY25vbG9nw61hcyBpbmR1c3RyaWFsZXMiLCAiZ3JhZHVhdGVzIjogMjcyMSwgImdyYWR1YXRlc19wY3QiOiAxLjMsICJhZmZpbGlhdGlvbiI6IDgxLjUsICJmaXQiOiA3OC44LCAiYmFzZSI6IDM2NzQzLjYsICJzeW50aGV0aWMiOiA4Mi41fSwgeyJyYW5rIjogMTgsICJmaWVsZCI6ICJJbmZvcm3DoXRpY2EiLCAiZ3JhZHVhdGVzIjogNDQyNSwgImdyYWR1YXRlc19wY3QiOiAyLjEsICJhZmZpbGlhdGlvbiI6IDg4LjksICJmaXQiOiA3MC4yLCAiYmFzZSI6IDM3NzIyLjUsICJzeW50aGV0aWMiOiA4Mi41fSwgeyJyYW5rIjogMTksICJmaWVsZCI6ICLDk3B0aWNhIHkgb3B0b21ldHLDrWEiLCAiZ3JhZHVhdGVzIjogNzIyLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMywgImFmZmlsaWF0aW9uIjogODguOCwgImZpdCI6IDkwLjksICJiYXNlIjogMjg3NDEuOCwgInN5bnRoZXRpYyI6IDgyLjF9LCB7InJhbmsiOiAyMCwgImZpZWxkIjogIkluZ2VuaWVyw61hIG1lY8OhbmljYSIsICJncmFkdWF0ZXMiOiAzMjU3LCAiZ3JhZHVhdGVzX3BjdCI6IDEuNiwgImFmZmlsaWF0aW9uIjogODYuOCwgImZpdCI6IDc1LjUsICJiYXNlIjogMzUxMzMuMiwgInN5bnRoZXRpYyI6IDgxLjl9LCB7InJhbmsiOiAyMSwgImZpZWxkIjogIkluZ2VuaWVyw61hIGdlb23DoXRpY2EsIHRvcG9ncmFmw61hIHkgY2FydG9ncmFmw61hIiwgImdyYWR1YXRlcyI6IDE0NCwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDkxLjUsICJmaXQiOiA3NC4xLCAiYmFzZSI6IDMzNjk2LjQsICJzeW50aGV0aWMiOiA4MS43fSwgeyJyYW5rIjogMjIsICJmaWVsZCI6ICJMZW5ndWFzIGNsw6FzaWNhcyIsICJncmFkdWF0ZXMiOiAyMTAsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA3NS43LCAiZml0IjogODUuMCwgImJhc2UiOiAzNDg4OC40LCAic3ludGhldGljIjogODEuMn0sIHsicmFuayI6IDIzLCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgZGUgc29uaWRvIGUgaW1hZ2VuIiwgImdyYWR1YXRlcyI6IDMyMCwgImdyYWR1YXRlc19wY3QiOiAwLjIsICJhZmZpbGlhdGlvbiI6IDg4LjUsICJmaXQiOiA2OS42LCAiYmFzZSI6IDM1ODI0LjUsICJzeW50aGV0aWMiOiA4MC43fSwgeyJyYW5rIjogMjQsICJmaWVsZCI6ICJJbmdlbmllcsOtYSBiaW9tw6lkaWNhIHkgZGUgbGEgc2FsdWQiLCAiZ3JhZHVhdGVzIjogNDM1LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogNzUuNywgImZpdCI6IDc3LjEsICJiYXNlIjogMzcxNjMuMywgInN5bnRoZXRpYyI6IDgwLjN9LCB7InJhbmsiOiAyNSwgImZpZWxkIjogIkluZ2VuaWVyw61hIGZvcmVzdGFsIHkgbW9udGVzIiwgImdyYWR1YXRlcyI6IDMzMSwgImdyYWR1YXRlc19wY3QiOiAwLjIsICJhZmZpbGlhdGlvbiI6IDg3LjYsICJmaXQiOiA3OC40LCAiYmFzZSI6IDMwNzEyLjQsICJzeW50aGV0aWMiOiA3OS41fSwgeyJyYW5rIjogMjYsICJmaWVsZCI6ICJEaXNlw7FvIHkgYWRtaW5pc3RyYWNpw7NuIGRlIGJhc2VzIGRlIGRhdG9zIHkgcmVkZXMiLCAiZ3JhZHVhdGVzIjogMjksICJncmFkdWF0ZXNfcGN0IjogMC4wLCAiYWZmaWxpYXRpb24iOiA5Ni42LCAiZml0IjogNzEuNCwgImJhc2UiOiAzMDI4OS43LCAic3ludGhldGljIjogNzkuM30sIHsicmFuayI6IDI3LCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgbmF2YWwgeSBvY2XDoW5pY2EiLCAiZ3JhZHVhdGVzIjogMzYyLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogNzkuNywgImZpdCI6IDc0LjAsICJiYXNlIjogMzUzODMuMSwgInN5bnRoZXRpYyI6IDc5LjJ9LCB7InJhbmsiOiAyOCwgImZpZWxkIjogIkluZ2VuaWVyw61hIG1lZGlvYW1iaWVudGFsIiwgImdyYWR1YXRlcyI6IDgxLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMCwgImFmZmlsaWF0aW9uIjogODIuMywgImZpdCI6IDc1LjQsICJiYXNlIjogMzMxOTguNSwgInN5bnRoZXRpYyI6IDc4Ljl9LCB7InJhbmsiOiAyOSwgImZpZWxkIjogIkFycXVpdGVjdHVyYSB0w6ljbmljYSIsICJncmFkdWF0ZXMiOiA4MzksICJncmFkdWF0ZXNfcGN0IjogMC40LCAiYWZmaWxpYXRpb24iOiA4Ny4wLCAiZml0IjogNjcuMiwgImJhc2UiOiAzNDM0MS40LCAic3ludGhldGljIjogNzguMn0sIHsicmFuayI6IDMwLCAiZmllbGQiOiAiRsOtc2ljYSIsICJncmFkdWF0ZXMiOiAxNDU4LCAiZ3JhZHVhdGVzX3BjdCI6IDAuNywgImFmZmlsaWF0aW9uIjogNzcuNiwgImZpdCI6IDgzLjIsICJiYXNlIjogMzA5NjguMCwgInN5bnRoZXRpYyI6IDc4LjF9LCB7InJhbmsiOiAzMSwgImZpZWxkIjogIkluZ2VuaWVyw61hIGFncsOtY29sYSwgYWdyb3BlY3VhcmlhIHkgbWVkaW8gcnVyYWwiLCAiZ3JhZHVhdGVzIjogNTE1LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogODcuMiwgImZpdCI6IDcxLjksICJiYXNlIjogMzE4ODEuMCwgInN5bnRoZXRpYyI6IDc4LjF9LCB7InJhbmsiOiAzMiwgImZpZWxkIjogIkVzdGFkw61zdGljYSIsICJncmFkdWF0ZXMiOiAyMjksICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA4NS42LCAiZml0IjogNjMuOCwgImJhc2UiOiAzNTg1NC4yLCAic3ludGhldGljIjogNzcuNn0sIHsicmFuayI6IDMzLCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgcXXDrW1pY2EgaW5kdXN0cmlhbCIsICJncmFkdWF0ZXMiOiAxNDM2LCAiZ3JhZHVhdGVzX3BjdCI6IDAuNywgImFmZmlsaWF0aW9uIjogODMuMCwgImZpdCI6IDcwLjksICJiYXNlIjogMzI5MTAuOSwgInN5bnRoZXRpYyI6IDc3LjN9LCB7InJhbmsiOiAzNCwgImZpZWxkIjogIlBvZG9sb2fDrWEiLCAiZ3JhZHVhdGVzIjogNTM4LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMywgImFmZmlsaWF0aW9uIjogODUuMiwgImZpdCI6IDgwLjksICJiYXNlIjogMjgwNjEuNiwgInN5bnRoZXRpYyI6IDc3LjN9LCB7InJhbmsiOiAzNSwgImZpZWxkIjogIkluZ2VuaWVyw61hIGFncmFyaWEgeSBhZ3JvYWxpbWVudGFyaWEiLCAiZ3JhZHVhdGVzIjogNTY3LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMywgImFmZmlsaWF0aW9uIjogODcuNCwgImZpdCI6IDcyLjgsICJiYXNlIjogMjk2NjAuMiwgInN5bnRoZXRpYyI6IDc2LjZ9LCB7InJhbmsiOiAzNiwgImZpZWxkIjogIlZldGVyaW5hcmlhIiwgImdyYWR1YXRlcyI6IDE1NjgsICJncmFkdWF0ZXNfcGN0IjogMC44LCAiYWZmaWxpYXRpb24iOiA3Ni4yLCAiZml0IjogODcuMiwgImJhc2UiOiAyODEyNC44LCAic3ludGhldGljIjogNzYuNH0sIHsicmFuayI6IDM3LCAiZmllbGQiOiAiRmlzaW90ZXJhcGlhIiwgImdyYWR1YXRlcyI6IDQ4MjQsICJncmFkdWF0ZXNfcGN0IjogMi4zLCAiYWZmaWxpYXRpb24iOiA4MS43LCAiZml0IjogODUuMiwgImJhc2UiOiAyNjM1OS45LCAic3ludGhldGljIjogNzUuOX0sIHsicmFuayI6IDM4LCAiZmllbGQiOiAiT3RyYXMgaW5mb3Jtw6F0aWNhIiwgImdyYWR1YXRlcyI6IDk3LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMCwgImFmZmlsaWF0aW9uIjogNzcuNCwgImZpdCI6IDcxLjIsICJiYXNlIjogMzMzMTEuMywgInN5bnRoZXRpYyI6IDc1Ljl9LCB7InJhbmsiOiAzOSwgImZpZWxkIjogIkVkdWNhY2nDs24gcHJpbWFyaWEiLCAiZ3JhZHVhdGVzIjogMTgzNDMsICJncmFkdWF0ZXNfcGN0IjogOC44LCAiYWZmaWxpYXRpb24iOiA3OS40LCAiZml0IjogNzAuNSwgImJhc2UiOiAzMjc3Ni4wLCAic3ludGhldGljIjogNzUuOX0sIHsicmFuayI6IDQwLCAiZmllbGQiOiAiU2VydmljaW9zIGRlIHRyYW5zcG9ydGUgYcOpcmVvIiwgImdyYWR1YXRlcyI6IDExNywgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDc1LjksICJmaXQiOiA2Mi41LCAiYmFzZSI6IDM4NTQ1LjksICJzeW50aGV0aWMiOiA3NS44fSwgeyJyYW5rIjogNDEsICJmaWVsZCI6ICJJbmdlbmllcsOtYSBkZSBtYXRlcmlhbGVzIiwgImdyYWR1YXRlcyI6IDE2MSwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDgxLjQsICJmaXQiOiA3MC43LCAiYmFzZSI6IDMxNTE4LjMsICJzeW50aGV0aWMiOiA3NS42fSwgeyJyYW5rIjogNDIsICJmaWVsZCI6ICJJbmdlbmllcsOtYSBtdWx0aW1lZGlhIiwgImdyYWR1YXRlcyI6IDEzNywgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDgwLjMsICJmaXQiOiA2My4xLCAiYmFzZSI6IDM1MjE2LjMsICJzeW50aGV0aWMiOiA3NS4yfSwgeyJyYW5rIjogNDMsICJmaWVsZCI6ICJMb2dvcGVkaWEiLCAiZ3JhZHVhdGVzIjogNzMyLCAiZ3JhZHVhdGVzX3BjdCI6IDAuNCwgImFmZmlsaWF0aW9uIjogODYuOCwgImZpdCI6IDgzLjQsICJiYXNlIjogMjM5MDUuOSwgInN5bnRoZXRpYyI6IDc0LjV9LCB7InJhbmsiOiA0NCwgImZpZWxkIjogIkJpb21lZGljaW5hIiwgImdyYWR1YXRlcyI6IDI4NSwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDc2LjMsICJmaXQiOiA3Ny40LCAiYmFzZSI6IDI5MTkwLjgsICJzeW50aGV0aWMiOiA3NC40fSwgeyJyYW5rIjogNDUsICJmaWVsZCI6ICJOw6F1dGljYSB5IHRyYW5zcG9ydGUgbWFyw610aW1vIiwgImdyYWR1YXRlcyI6IDE4OCwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDY5LjUsICJmaXQiOiA2NS45LCAiYmFzZSI6IDM3NDEyLjIsICJzeW50aGV0aWMiOiA3NC4yfSwgeyJyYW5rIjogNDYsICJmaWVsZCI6ICJMZW5ndWFzIHkgZGlhbGVjdG9zIGVzcGHDsW9sZXMiLCAiZ3JhZHVhdGVzIjogMTgzNywgImdyYWR1YXRlc19wY3QiOiAwLjksICJhZmZpbGlhdGlvbiI6IDcyLjUsICJmaXQiOiA3MC45LCAiYmFzZSI6IDMyNzQ1LjksICJzeW50aGV0aWMiOiA3My43fSwgeyJyYW5rIjogNDcsICJmaWVsZCI6ICJCaW90ZWNub2xvZ8OtYSIsICJncmFkdWF0ZXMiOiAxMzU0LCAiZ3JhZHVhdGVzX3BjdCI6IDAuNywgImFmZmlsaWF0aW9uIjogNzUuMywgImZpdCI6IDc0LjksICJiYXNlIjogMjk3ODIuNywgInN5bnRoZXRpYyI6IDczLjd9LCB7InJhbmsiOiA0OCwgImZpZWxkIjogIkFycXVpdGVjdHVyYSIsICJncmFkdWF0ZXMiOiAyOTcyLCAiZ3JhZHVhdGVzX3BjdCI6IDEuNCwgImFmZmlsaWF0aW9uIjogNzYuNywgImZpdCI6IDczLjEsICJiYXNlIjogMjk5MzIuNiwgInN5bnRoZXRpYyI6IDczLjd9LCB7InJhbmsiOiA0OSwgImZpZWxkIjogIlRlcmFwaWEgb2N1cGFjaW9uYWwiLCAiZ3JhZHVhdGVzIjogODQyLCAiZ3JhZHVhdGVzX3BjdCI6IDAuNCwgImFmZmlsaWF0aW9uIjogODUuMiwgImZpdCI6IDc3LjcsICJiYXNlIjogMjUxMjguNSwgInN5bnRoZXRpYyI6IDczLjV9LCB7InJhbmsiOiA1MCwgImZpZWxkIjogIkJpb3F1w61taWNhIiwgImdyYWR1YXRlcyI6IDg1NywgImdyYWR1YXRlc19wY3QiOiAwLjQsICJhZmZpbGlhdGlvbiI6IDc2LjEsICJmaXQiOiA3OC40LCAiYmFzZSI6IDI3MDI3LjAsICJzeW50aGV0aWMiOiA3Mi43fSwgeyJyYW5rIjogNTEsICJmaWVsZCI6ICJJbmdlbmllcsOtYSBlbiBkaXNlw7FvIGluZHVzdHJpYWwgeSBkZXNhcnJvbGxvIGRlbCBwcm9kdWN0byIsICJncmFkdWF0ZXMiOiAxMTcyLCAiZ3JhZHVhdGVzX3BjdCI6IDAuNiwgImFmZmlsaWF0aW9uIjogODMuMCwgImZpdCI6IDU5LjAsICJiYXNlIjogMzA4NDMuOSwgInN5bnRoZXRpYyI6IDcxLjF9LCB7InJhbmsiOiA1MiwgImZpZWxkIjogIkdlb2xvZ8OtYSIsICJncmFkdWF0ZXMiOiAyNjEsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA4Mi4wLCAiZml0IjogNjQuOCwgImJhc2UiOiAyNzc0OS40LCAic3ludGhldGljIjogNzAuNn0sIHsicmFuayI6IDUzLCAiZmllbGQiOiAiTmFub3RlY25vbG9nw61hIiwgImdyYWR1YXRlcyI6IDUwLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMCwgImFmZmlsaWF0aW9uIjogNzAuMCwgImZpdCI6IDc0LjMsICJiYXNlIjogMjgxOTAuMiwgInN5bnRoZXRpYyI6IDcwLjR9LCB7InJhbmsiOiA1NCwgImZpZWxkIjogIlF1w61taWNhIiwgImdyYWR1YXRlcyI6IDIxOTYsICJncmFkdWF0ZXNfcGN0IjogMS4xLCAiYWZmaWxpYXRpb24iOiA3OS4wLCAiZml0IjogNjQuNCwgImJhc2UiOiAyODczNS45LCAic3ludGhldGljIjogNzAuNH0sIHsicmFuayI6IDU1LCAiZmllbGQiOiAiUHNpY29sb2fDrWEiLCAiZ3JhZHVhdGVzIjogODc2NCwgImdyYWR1YXRlc19wY3QiOiA0LjIsICJhZmZpbGlhdGlvbiI6IDc1LjEsICJmaXQiOiA2NC4xLCAiYmFzZSI6IDI5MDk5LjksICJzeW50aGV0aWMiOiA2OS40fSwgeyJyYW5rIjogNTYsICJmaWVsZCI6ICJUcmFiYWpvIHNvY2lhbCIsICJncmFkdWF0ZXMiOiAzOTcxLCAiZ3JhZHVhdGVzX3BjdCI6IDEuOSwgImFmZmlsaWF0aW9uIjogODAuMiwgImZpdCI6IDY0LjAsICJiYXNlIjogMjcxMzQuMiwgInN5bnRoZXRpYyI6IDY5LjJ9LCB7InJhbmsiOiA1NywgImZpZWxkIjogIkVkdWNhY2nDs24gc29jaWFsIiwgImdyYWR1YXRlcyI6IDMzMTAsICJncmFkdWF0ZXNfcGN0IjogMS42LCAiYWZmaWxpYXRpb24iOiA4NC4wLCAiZml0IjogNjEuNCwgImJhc2UiOiAyNjk5MS4wLCAic3ludGhldGljIjogNjkuMn0sIHsicmFuayI6IDU4LCAiZmllbGQiOiAiSW5nZW5pZXLDrWEgYWxpbWVudGFyaWEiLCAiZ3JhZHVhdGVzIjogNzEsICJncmFkdWF0ZXNfcGN0IjogMC4wLCAiYWZmaWxpYXRpb24iOiA4NC40LCAiZml0IjogNDkuMiwgImJhc2UiOiAzMjQ4NC42LCAic3ludGhldGljIjogNjguNX0sIHsicmFuayI6IDU5LCAiZmllbGQiOiAiRGVzYXJyb2xsbyBkZSB2aWRlb2p1ZWdvcyIsICJncmFkdWF0ZXMiOiAxNjYsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA3OC44LCAiZml0IjogNTIuNiwgImJhc2UiOiAzMTk5Mi42LCAic3ludGhldGljIjogNjguMX0sIHsicmFuayI6IDYwLCAiZmllbGQiOiAiTnV0cmljacOzbiBodW1hbmEgeSBkaWV0w6l0aWNhIiwgImdyYWR1YXRlcyI6IDEyNTgsICJncmFkdWF0ZXNfcGN0IjogMC42LCAiYWZmaWxpYXRpb24iOiA4MC45LCAiZml0IjogNTcuOCwgImJhc2UiOiAyNzY0NC40LCAic3ludGhldGljIjogNjcuNX0sIHsicmFuayI6IDYxLCAiZmllbGQiOiAiTcO6c2ljYSIsICJncmFkdWF0ZXMiOiAyNjcsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA3Ni4yLCAiZml0IjogNjAuMywgImJhc2UiOiAyNzc3MC4zLCAic3ludGhldGljIjogNjcuM30sIHsicmFuayI6IDYyLCAiZmllbGQiOiAiTGVuZ3VhIGluZ2xlc2EiLCAiZ3JhZHVhdGVzIjogMjU2NCwgImdyYWR1YXRlc19wY3QiOiAxLjIsICJhZmZpbGlhdGlvbiI6IDY4LjksICJmaXQiOiA1OS43LCAiYmFzZSI6IDMwNDc3LjgsICJzeW50aGV0aWMiOiA2Ni45fSwgeyJyYW5rIjogNjMsICJmaWVsZCI6ICJCaW9sb2fDrWEiLCAiZ3JhZHVhdGVzIjogMzIyNSwgImdyYWR1YXRlc19wY3QiOiAxLjYsICJhZmZpbGlhdGlvbiI6IDcyLjQsICJmaXQiOiA2MS44LCAiYmFzZSI6IDI2NjIwLjAsICJzeW50aGV0aWMiOiA2NS43fSwgeyJyYW5rIjogNjQsICJmaWVsZCI6ICJEZXJlY2hvIiwgImdyYWR1YXRlcyI6IDE1NDY0LCAiZ3JhZHVhdGVzX3BjdCI6IDcuNCwgImFmZmlsaWF0aW9uIjogNjYuMywgImZpdCI6IDUyLjMsICJiYXNlIjogMzI3NDQuNSwgInN5bnRoZXRpYyI6IDY0Ljd9LCB7InJhbmsiOiA2NSwgImZpZWxkIjogIkNpZW5jaWFzIGRlbCBtYXIiLCAiZ3JhZHVhdGVzIjogMjA3LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMSwgImFmZmlsaWF0aW9uIjogNjkuNiwgImZpdCI6IDY0LjIsICJiYXNlIjogMjUzMjkuNywgInN5bnRoZXRpYyI6IDY0LjZ9LCB7InJhbmsiOiA2NiwgImZpZWxkIjogIkZpbG9zb2bDrWEiLCAiZ3JhZHVhdGVzIjogNjczLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMywgImFmZmlsaWF0aW9uIjogNjUuMCwgImZpdCI6IDU4LjAsICJiYXNlIjogMjk2NDEuNSwgInN5bnRoZXRpYyI6IDY0LjR9LCB7InJhbmsiOiA2NywgImZpZWxkIjogIkVjb25vbcOtYSIsICJncmFkdWF0ZXMiOiAzNDgwLCAiZ3JhZHVhdGVzX3BjdCI6IDEuNywgImFmZmlsaWF0aW9uIjogNzcuOCwgImZpdCI6IDQ1LjEsICJiYXNlIjogMzE2MDkuNSwgInN5bnRoZXRpYyI6IDY0LjJ9LCB7InJhbmsiOiA2OCwgImZpZWxkIjogIk90cmFzIGNpZW5jaWFzIHNvY2lhbGVzIHkganVyw61kaWNhcyIsICJncmFkdWF0ZXMiOiA3NiwgImdyYWR1YXRlc19wY3QiOiAwLjAsICJhZmZpbGlhdGlvbiI6IDY2LjksICJmaXQiOiA1Ni42LCAiYmFzZSI6IDI5MjUwLjgsICJzeW50aGV0aWMiOiA2NC4yfSwgeyJyYW5rIjogNjksICJmaWVsZCI6ICJBZG1pbmlzdHJhY2nDs24geSBlbXByZXNhIiwgImdyYWR1YXRlcyI6IDE0OTg4LCAiZ3JhZHVhdGVzX3BjdCI6IDcuMiwgImFmZmlsaWF0aW9uIjogODAuMywgImZpdCI6IDQyLjEsICJiYXNlIjogMzI0MjYuOSwgInN5bnRoZXRpYyI6IDYzLjl9LCB7InJhbmsiOiA3MCwgImZpZWxkIjogIkNpZW5jaWFzIGFtYmllbnRhbGVzIiwgImdyYWR1YXRlcyI6IDEyODUsICJncmFkdWF0ZXNfcGN0IjogMC42LCAiYWZmaWxpYXRpb24iOiA3Ni4wLCAiZml0IjogNTIuOCwgImJhc2UiOiAyNzAyOC44LCAic3ludGhldGljIjogNjMuN30sIHsicmFuayI6IDcxLCAiZmllbGQiOiAiSHVtYW5pZGFkZXMiLCAiZ3JhZHVhdGVzIjogNDUxLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogNjcuMSwgImZpdCI6IDUxLjMsICJiYXNlIjogMzA0NDMuNiwgInN5bnRoZXRpYyI6IDYzLjB9LCB7InJhbmsiOiA3MiwgImZpZWxkIjogIkdlc3Rpw7NuIHkgYWRtaW5pc3RyYWNpw7NuIHDDumJsaWNhIiwgImdyYWR1YXRlcyI6IDY4MSwgImdyYWR1YXRlc19wY3QiOiAwLjMsICJhZmZpbGlhdGlvbiI6IDc1LjAsICJmaXQiOiAzOC4xLCAiYmFzZSI6IDM1NDQ3LjIsICJzeW50aGV0aWMiOiA2Mi4zfSwgeyJyYW5rIjogNzMsICJmaWVsZCI6ICJJbmZvcm1hY2nDs24geSBkb2N1bWVudGFjacOzbiIsICJncmFkdWF0ZXMiOiAyMzksICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA3Ni45LCAiZml0IjogNDQuNCwgImJhc2UiOiAyOTM5My43LCAic3ludGhldGljIjogNjIuMX0sIHsicmFuayI6IDc0LCAiZmllbGQiOiAiRWR1Y2FjacOzbiBpbmZhbnRpbCIsICJncmFkdWF0ZXMiOiAxMTE1NiwgImdyYWR1YXRlc19wY3QiOiA1LjQsICJhZmZpbGlhdGlvbiI6IDc2LjUsICJmaXQiOiA0NS43LCAiYmFzZSI6IDI4NTgxLjksICJzeW50aGV0aWMiOiA2Mi4wfSwgeyJyYW5rIjogNzUsICJmaWVsZCI6ICJSZWxhY2lvbmVzIGludGVybmFjaW9uYWxlcyIsICJncmFkdWF0ZXMiOiA3NzksICJncmFkdWF0ZXNfcGN0IjogMC40LCAiYWZmaWxpYXRpb24iOiA2MC4xLCAiZml0IjogNTMuOCwgImJhc2UiOiAzMDE2My45LCAic3ludGhldGljIjogNjEuNX0sIHsicmFuayI6IDc2LCAiZmllbGQiOiAiUGVkYWdvZ8OtYSIsICJncmFkdWF0ZXMiOiAxODU1LCAiZ3JhZHVhdGVzX3BjdCI6IDAuOSwgImFmZmlsaWF0aW9uIjogNzcuMiwgImZpdCI6IDQ3LjEsICJiYXNlIjogMjY0NzYuOCwgInN5bnRoZXRpYyI6IDYxLjJ9LCB7InJhbmsiOiA3NywgImZpZWxkIjogIlRyYWR1Y2Npw7NuIGUgaW50ZXJwcmV0YWNpw7NuIiwgImdyYWR1YXRlcyI6IDIwNzUsICJncmFkdWF0ZXNfcGN0IjogMS4wLCAiYWZmaWxpYXRpb24iOiA2NC4yLCAiZml0IjogNTMuNywgImJhc2UiOiAyNzY2NS4zLCAic3ludGhldGljIjogNjEuMH0sIHsicmFuayI6IDc4LCAiZmllbGQiOiAiRW5vbG9nw61hIiwgImdyYWR1YXRlcyI6IDk3LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMCwgImFmZmlsaWF0aW9uIjogNzQuOCwgImZpdCI6IDQ3LjMsICJiYXNlIjogMjY1OTkuOSwgInN5bnRoZXRpYyI6IDYwLjh9LCB7InJhbmsiOiA3OSwgImZpZWxkIjogIkxlbmd1YXMgbW9kZXJuYXMgeSBhcGxpY2FkYXMiLCAiZ3JhZHVhdGVzIjogODAyLCAiZ3JhZHVhdGVzX3BjdCI6IDAuNCwgImFmZmlsaWF0aW9uIjogNjQuMywgImZpdCI6IDUwLjIsICJiYXNlIjogMjg0MDQuNiwgInN5bnRoZXRpYyI6IDYwLjJ9LCB7InJhbmsiOiA4MCwgImZpZWxkIjogIlBvbMOtdGljYSB5IGdlc3Rpw7NuIHDDumJsaWNhIiwgImdyYWR1YXRlcyI6IDEzMzAsICJncmFkdWF0ZXNfcGN0IjogMC42LCAiYWZmaWxpYXRpb24iOiA2Ny43LCAiZml0IjogNDMuMywgImJhc2UiOiAzMDMyOS45LCAic3ludGhldGljIjogNTkuNn0sIHsicmFuayI6IDgxLCAiZmllbGQiOiAiR2VvZ3JhZsOtYSB5IG9yZGVuYWNpw7NuIGRlbCB0ZXJyaXRvcmlvIiwgImdyYWR1YXRlcyI6IDM2MywgImdyYWR1YXRlc19wY3QiOiAwLjIsICJhZmZpbGlhdGlvbiI6IDczLjcsICJmaXQiOiA0Ni4wLCAiYmFzZSI6IDI1OTQzLjcsICJzeW50aGV0aWMiOiA1OS40fSwgeyJyYW5rIjogODIsICJmaWVsZCI6ICJDaWVuY2lhIHkgdGVjbm9sb2fDrWEgZGUgbG9zIGFsaW1lbnRvcyIsICJncmFkdWF0ZXMiOiA4MTAsICJncmFkdWF0ZXNfcGN0IjogMC40LCAiYWZmaWxpYXRpb24iOiA4Mi4zLCAiZml0IjogMzkuMywgImJhc2UiOiAyNzE2NS41LCAic3ludGhldGljIjogNTkuNH0sIHsicmFuayI6IDgzLCAiZmllbGQiOiAiQ29tdW5pY2FjacOzbiIsICJncmFkdWF0ZXMiOiA0MTEsICJncmFkdWF0ZXNfcGN0IjogMC4yLCAiYWZmaWxpYXRpb24iOiA4MC44LCAiZml0IjogMzUuNCwgImJhc2UiOiAzMDE4NS4yLCAic3ludGhldGljIjogNTkuMH0sIHsicmFuayI6IDg0LCAiZmllbGQiOiAiUHJvdGVjY2nDs24gZGUgbGEgcHJvcGllZGFkIHkgbGFzIHBlcnNvbmFzIiwgImdyYWR1YXRlcyI6IDIzOCwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDQ3LjgsICJmaXQiOiA0NS43LCAiYmFzZSI6IDM5MzcxLjAsICJzeW50aGV0aWMiOiA1OS4wfSwgeyJyYW5rIjogODUsICJmaWVsZCI6ICJBcnF1ZW9sb2fDrWEiLCAiZ3JhZHVhdGVzIjogMjEzLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMSwgImFmZmlsaWF0aW9uIjogNjguMiwgImZpdCI6IDQ5LjcsICJiYXNlIjogMjQyNDkuMCwgInN5bnRoZXRpYyI6IDU4LjF9LCB7InJhbmsiOiA4NiwgImZpZWxkIjogIlNvY2lvbG9nw61hIiwgImdyYWR1YXRlcyI6IDg0NSwgImdyYWR1YXRlc19wY3QiOiAwLjQsICJhZmZpbGlhdGlvbiI6IDcxLjIsICJmaXQiOiA0Mi4yLCAiYmFzZSI6IDI3MjM2LjYsICJzeW50aGV0aWMiOiA1OC4wfSwgeyJyYW5rIjogODcsICJmaWVsZCI6ICJNYXJrZXRpbmciLCAiZ3JhZHVhdGVzIjogMjE0NiwgImdyYWR1YXRlc19wY3QiOiAxLjAsICJhZmZpbGlhdGlvbiI6IDgwLjAsICJmaXQiOiAzNC4zLCAiYmFzZSI6IDI5MzUwLjIsICJzeW50aGV0aWMiOiA1Ny43fSwgeyJyYW5rIjogODgsICJmaWVsZCI6ICJHZW9ncmFmw61hIiwgImdyYWR1YXRlcyI6IDE5NSwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDc3LjcsICJmaXQiOiAzOS41LCAiYmFzZSI6IDI1ODc0LjEsICJzeW50aGV0aWMiOiA1Ny40fSwgeyJyYW5rIjogODksICJmaWVsZCI6ICJQZXJpb2Rpc21vIiwgImdyYWR1YXRlcyI6IDM2NDEsICJncmFkdWF0ZXNfcGN0IjogMS44LCAiYWZmaWxpYXRpb24iOiA3Ny4wLCAiZml0IjogMzguNywgImJhc2UiOiAyNjQxNi4zLCAic3ludGhldGljIjogNTcuM30sIHsicmFuayI6IDkwLCAiZmllbGQiOiAiQWN0aXZpZGFkIGbDrXNpY2EgeSBkZWwgZGVwb3J0ZSIsICJncmFkdWF0ZXMiOiA0MTAzLCAiZ3JhZHVhdGVzX3BjdCI6IDIuMCwgImFmZmlsaWF0aW9uIjogNzguNiwgImZpdCI6IDM1LjksICJiYXNlIjogMjc4NzcuMCwgInN5bnRoZXRpYyI6IDU3LjJ9LCB7InJhbmsiOiA5MSwgImZpZWxkIjogIkFudHJvcG9sb2fDrWEgc29jaWFsIHkgY3VsdHVyYWwiLCAiZ3JhZHVhdGVzIjogMzQ2LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogNjYuNSwgImZpdCI6IDQyLjMsICJiYXNlIjogMjc4OTguMiwgInN5bnRoZXRpYyI6IDU3LjJ9LCB7InJhbmsiOiA5MiwgImZpZWxkIjogIlNlcnZpY2lvIGRlIHRyYW5zcG9ydGUgdGVycmVzdHJlIiwgImdyYWR1YXRlcyI6IDQzLCAiZ3JhZHVhdGVzX3BjdCI6IDAuMCwgImFmZmlsaWF0aW9uIjogODMuNywgImZpdCI6IDI3LjgsICJiYXNlIjogMzMzNDMuMSwgInN5bnRoZXRpYyI6IDU3LjB9LCB7InJhbmsiOiA5MywgImZpZWxkIjogIkhpc3RvcmlhIiwgImdyYWR1YXRlcyI6IDIzNjQsICJncmFkdWF0ZXNfcGN0IjogMS4xLCAiYWZmaWxpYXRpb24iOiA2MS41LCAiZml0IjogNDMuNywgImJhc2UiOiAyODYxMC41LCAic3ludGhldGljIjogNTYuOH0sIHsicmFuayI6IDk0LCAiZmllbGQiOiAiTGl0ZXJhdHVyYSIsICJncmFkdWF0ZXMiOiAxNDcsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA2OS4xLCAiZml0IjogMzguMSwgImJhc2UiOiAyODg3OC4wLCAic3ludGhldGljIjogNTYuNn0sIHsicmFuayI6IDk1LCAiZmllbGQiOiAiRmluYW56YXMgeSBjb250YWJpbGlkYWQiLCAiZ3JhZHVhdGVzIjogMTQ0NiwgImdyYWR1YXRlc19wY3QiOiAwLjcsICJhZmZpbGlhdGlvbiI6IDgxLjIsICJmaXQiOiAzMi4wLCAiYmFzZSI6IDI4MDU3LjQsICJzeW50aGV0aWMiOiA1NS44fSwgeyJyYW5rIjogOTYsICJmaWVsZCI6ICJEaXNlw7FvIiwgImdyYWR1YXRlcyI6IDk5MCwgImdyYWR1YXRlc19wY3QiOiAwLjUsICJhZmZpbGlhdGlvbiI6IDcxLjIsICJmaXQiOiAzNy4yLCAiYmFzZSI6IDI3MDc0LjYsICJzeW50aGV0aWMiOiA1NS41fSwgeyJyYW5rIjogOTcsICJmaWVsZCI6ICJSZWxhY2lvbmVzIGxhYm9yYWxlcyB5IHJlY3Vyc29zIGh1bWFub3MiLCAiZ3JhZHVhdGVzIjogMzUzMiwgImdyYWR1YXRlc19wY3QiOiAxLjcsICJhZmZpbGlhdGlvbiI6IDgwLjgsICJmaXQiOiAzMC42LCAiYmFzZSI6IDI3NDg3LjUsICJzeW50aGV0aWMiOiA1NC41fSwgeyJyYW5rIjogOTgsICJmaWVsZCI6ICJPdHJhcyBsZW5ndWFzIGV4dHJhbmplcmFzIiwgImdyYWR1YXRlcyI6IDU1NCwgImdyYWR1YXRlc19wY3QiOiAwLjMsICJhZmZpbGlhdGlvbiI6IDU2LjYsICJmaXQiOiA0Mi43LCAiYmFzZSI6IDI3NjI3LjUsICJzeW50aGV0aWMiOiA1NC4yfSwgeyJyYW5rIjogOTksICJmaWVsZCI6ICJQdWJsaWNpZGFkIHkgcmVsYWNpb25lcyBww7pibGljYXMiLCAiZ3JhZHVhdGVzIjogMjg1MSwgImdyYWR1YXRlc19wY3QiOiAxLjQsICJhZmZpbGlhdGlvbiI6IDc4LjIsICJmaXQiOiAyOS44LCAiYmFzZSI6IDI2NDczLjUsICJzeW50aGV0aWMiOiA1Mi44fSwgeyJyYW5rIjogMTAwLCAiZmllbGQiOiAiR2FzdHJvbm9tw61hIHkgYXJ0ZXMgY3VsaW5hcmlhcyIsICJncmFkdWF0ZXMiOiAxOTUsICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA2NC44LCAiZml0IjogMzUuNSwgImJhc2UiOiAyNjUxMC40LCAic3ludGhldGljIjogNTIuNn0sIHsicmFuayI6IDEwMSwgImZpZWxkIjogIkF1ZGlvdmlzdWFsLCBpbWFnZW4geSBtdWx0aW1lZGlhIiwgImdyYWR1YXRlcyI6IDM1MzcsICJncmFkdWF0ZXNfcGN0IjogMS43LCAiYWZmaWxpYXRpb24iOiA3MS41LCAiZml0IjogMzEuNywgImJhc2UiOiAyNjMyNi4yLCAic3ludGhldGljIjogNTIuMn0sIHsicmFuayI6IDEwMiwgImZpZWxkIjogIkNvbnNlcnZhY2nDs24geSByZXN0YXVyYWNpw7NuIiwgImdyYWR1YXRlcyI6IDMwNCwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDYxLjMsICJmaXQiOiAzOC44LCAiYmFzZSI6IDI0NzgxLjIsICJzeW50aGV0aWMiOiA1Mi4wfSwgeyJyYW5rIjogMTAzLCAiZmllbGQiOiAiQ29tZXJjaW8iLCAiZ3JhZHVhdGVzIjogMzc4LCAiZ3JhZHVhdGVzX3BjdCI6IDAuMiwgImFmZmlsaWF0aW9uIjogNjkuNSwgImZpdCI6IDI3LjksICJiYXNlIjogMjk2MDYuMSwgInN5bnRoZXRpYyI6IDUxLjZ9LCB7InJhbmsiOiAxMDQsICJmaWVsZCI6ICJIaXN0b3JpYSBkZWwgYXJ0ZSIsICJncmFkdWF0ZXMiOiAxMzIwLCAiZ3JhZHVhdGVzX3BjdCI6IDAuNiwgImFmZmlsaWF0aW9uIjogNjIuNCwgImZpdCI6IDMyLjUsICJiYXNlIjogMjc0NTEuMCwgInN5bnRoZXRpYyI6IDUxLjB9LCB7InJhbmsiOiAxMDUsICJmaWVsZCI6ICJCZWxsYXMgYXJ0ZXMiLCAiZ3JhZHVhdGVzIjogMTg3MywgImdyYWR1YXRlc19wY3QiOiAwLjksICJhZmZpbGlhdGlvbiI6IDU5LjQsICJmaXQiOiAzNi41LCAiYmFzZSI6IDI0NjM0LjgsICJzeW50aGV0aWMiOiA1MC4zfSwgeyJyYW5rIjogMTA2LCAiZmllbGQiOiAiUHJvdG9jb2xvIHkgZXZlbnRvcyIsICJncmFkdWF0ZXMiOiAxOTksICJncmFkdWF0ZXNfcGN0IjogMC4xLCAiYWZmaWxpYXRpb24iOiA3Mi40LCAiZml0IjogMjIuOCwgImJhc2UiOiAyODc2NC43LCAic3ludGhldGljIjogNDguNH0sIHsicmFuayI6IDEwNywgImZpZWxkIjogIkNyaW1pbm9sb2fDrWEiLCAiZ3JhZHVhdGVzIjogMjAzOCwgImdyYWR1YXRlc19wY3QiOiAxLjAsICJhZmZpbGlhdGlvbiI6IDY3LjAsICJmaXQiOiAyMS40LCAiYmFzZSI6IDMyODU5LjIsICJzeW50aGV0aWMiOiA0OC4zfSwgeyJyYW5rIjogMTA4LCAiZmllbGQiOiAiRXN0dWRpb3MgeSBnZXN0acOzbiBkZSBsYSBjdWx0dXJhIiwgImdyYWR1YXRlcyI6IDE3NCwgImdyYWR1YXRlc19wY3QiOiAwLjEsICJhZmZpbGlhdGlvbiI6IDY3LjQsICJmaXQiOiAyNC4yLCAiYmFzZSI6IDI3MzUxLjQsICJzeW50aGV0aWMiOiA0Ny40fSwgeyJyYW5rIjogMTA5LCAiZmllbGQiOiAiQXJ0ZXMgZXNjw6luaWNhcyIsICJncmFkdWF0ZXMiOiA5MywgImdyYWR1YXRlc19wY3QiOiAwLjAsICJhZmZpbGlhdGlvbiI6IDYzLjAsICJmaXQiOiAyMC42LCAiYmFzZSI6IDI2MDQ5LjgsICJzeW50aGV0aWMiOiA0My4yfSwgeyJyYW5rIjogMTEwLCAiZmllbGQiOiAiVHVyaXNtbyIsICJncmFkdWF0ZXMiOiAzNTM5LCAiZ3JhZHVhdGVzX3BjdCI6IDEuNywgImFmZmlsaWF0aW9uIjogNzEuNiwgImZpdCI6IDE3LjAsICJiYXNlIjogMjYxNDcuOCwgInN5bnRoZXRpYyI6IDQyLjN9LCB7InJhbmsiOiAxMTEsICJmaWVsZCI6ICJHZXN0acOzbiBob3RlbGVyYSIsICJncmFkdWF0ZXMiOiA1OSwgImdyYWR1YXRlc19wY3QiOiAwLjAsICJhZmZpbGlhdGlvbiI6IDcwLjAsICJmaXQiOiAxMS42LCAiYmFzZSI6IDI0OTA4LjksICJzeW50aGV0aWMiOiAzNi40fV07CmxldCBzb3J0S2V5PSdyYW5rJywgc29ydERpcj0nYXNjJzsKCmNvbnN0IGZtdFBjdD1uPT5uLnRvTG9jYWxlU3RyaW5nKCdlcy1FUycse21pbmltdW1GcmFjdGlvbkRpZ2l0czoxLG1heGltdW1GcmFjdGlvbkRpZ2l0czoxfSkrJyAlJzsKY29uc3QgZm10TnVtPW49Pm4udG9Mb2NhbGVTdHJpbmcoJ2VzLUVTJyk7CmNvbnN0IGZtdE1vbmV5PW49Pm4udG9Mb2NhbGVTdHJpbmcoJ2VzLUVTJyx7bWluaW11bUZyYWN0aW9uRGlnaXRzOjEsbWF4aW11bUZyYWN0aW9uRGlnaXRzOjF9KSsnIOKCrCc7CmNvbnN0IGZtdElkeD1uPT5uLnRvTG9jYWxlU3RyaW5nKCdlcy1FUycse21pbmltdW1GcmFjdGlvbkRpZ2l0czoxLG1heGltdW1GcmFjdGlvbkRpZ2l0czoxfSk7CmNvbnN0IG5vcm09cz0+U3RyaW5nKHM/PycnKS50b0xvd2VyQ2FzZSgpLm5vcm1hbGl6ZSgnTkZEJykucmVwbGFjZSgvW1x1MDMwMC1cdTAzNmZdL2csJycpOwoKZnVuY3Rpb24gZmlsdGVyZWQoKXsKIGNvbnN0IHE9bm9ybShkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncScpLnZhbHVlKTsKIGNvbnN0IHRvcD1OdW1iZXIoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3RvcCcpLnZhbHVlKTsKIGNvbnN0IG1pbkk9TnVtYmVyKGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdtaW5JbmRleCcpLnZhbHVlKTsKIGNvbnN0IG1pbkE9TnVtYmVyKGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdtaW5BZmYnKS52YWx1ZSk7CiByZXR1cm4gZGF0YS5maWx0ZXIocj0+ci5yYW5rPD10b3AgJiYgci5zeW50aGV0aWM+PW1pbkkgJiYgci5hZmZpbGlhdGlvbj49bWluQSAmJiAoIXF8fG5vcm0oci5maWVsZCkuaW5jbHVkZXMocSkpKTsKfQoKZnVuY3Rpb24gcmVuZGVyKCl7CiBsZXQgYXJyPWZpbHRlcmVkKCk7CiBhcnIuc29ydCgoYSxiKT0+ewogICBsZXQgYXY9YVtzb3J0S2V5XSwgYnY9Yltzb3J0S2V5XTsKICAgaWYodHlwZW9mIGF2PT09J3N0cmluZycpe2F2PW5vcm0oYXYpO2J2PW5vcm0oYnYpO3JldHVybiBzb3J0RGlyPT09J2FzYyc/YXYubG9jYWxlQ29tcGFyZShidiwnZXMnKTpidi5sb2NhbGVDb21wYXJlKGF2LCdlcycpfQogICByZXR1cm4gc29ydERpcj09PSdhc2MnP2F2LWJ2OmJ2LWF2OwogfSk7CiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYm9keScpLmlubmVySFRNTD1hcnIubWFwKHI9PmAKIDx0cj4KICA8dGQgY2xhc3M9Im51bSByYW5rIj4ke3IucmFua308L3RkPgogIDx0ZD48c3Ryb25nPiR7ci5maWVsZH08L3N0cm9uZz48L3RkPgogIDx0ZCBjbGFzcz0ibnVtIj4ke2ZtdE51bShyLmdyYWR1YXRlcyl9PC90ZD4KICA8dGQgY2xhc3M9Im51bSI+JHtmbXRQY3Qoci5ncmFkdWF0ZXNfcGN0KX08L3RkPgogIDx0ZCBjbGFzcz0ibnVtIj4ke2ZtdFBjdChyLmFmZmlsaWF0aW9uKX08ZGl2IGNsYXNzPSJiYXIiPjxzcGFuIHN0eWxlPSJ3aWR0aDoke3IuYWZmaWxpYXRpb259JSI+PC9zcGFuPjwvZGl2PjwvdGQ+CiAgPHRkIGNsYXNzPSJudW0iPiR7Zm10UGN0KHIuZml0KX08ZGl2IGNsYXNzPSJiYXIiPjxzcGFuIHN0eWxlPSJ3aWR0aDoke3IuZml0fSUiPjwvc3Bhbj48L2Rpdj48L3RkPgogIDx0ZCBjbGFzcz0ibnVtIj4ke2ZtdE1vbmV5KHIuYmFzZSl9PC90ZD4KICA8dGQgY2xhc3M9Im51bSBzeW50aCI+JHtmbXRJZHgoci5zeW50aGV0aWMpfTxkaXYgY2xhc3M9ImJhciI+PHNwYW4gc3R5bGU9IndpZHRoOiR7ci5zeW50aGV0aWN9JSI+PC9zcGFuPjwvZGl2PjwvdGQ+CiA8L3RyPmApLmpvaW4oJycpOwogZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvdW50JykudGV4dENvbnRlbnQ9YXJyLmxlbmd0aDsKIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdiZXN0SW5kZXgnKS50ZXh0Q29udGVudD1hcnIubGVuZ3RoP2ZtdElkeChNYXRoLm1heCguLi5hcnIubWFwKHI9PnIuc3ludGhldGljKSkpOifigJQnOwogZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2Jlc3RBZmYnKS50ZXh0Q29udGVudD1hcnIubGVuZ3RoP2ZtdFBjdChNYXRoLm1heCguLi5hcnIubWFwKHI9PnIuYWZmaWxpYXRpb24pKSk6J+KAlCc7CiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYmVzdEJhc2UnKS50ZXh0Q29udGVudD1hcnIubGVuZ3RoP01hdGgubWF4KC4uLmFyci5tYXAocj0+ci5iYXNlKSkudG9Mb2NhbGVTdHJpbmcoJ2VzLUVTJyx7bWF4aW11bUZyYWN0aW9uRGlnaXRzOjB9KSsnIOKCrCc6J+KAlCc7CiBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcuc29ydGJhciBidXR0b24nKS5mb3JFYWNoKGI9PmIuY2xhc3NMaXN0LnRvZ2dsZSgnYWN0aXZlJyxiLmRhdGFzZXQuc29ydD09PXNvcnRLZXkpKTsKfQoKZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtc29ydF0nKS5mb3JFYWNoKGI9PmIuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCgpPT57CiBjb25zdCBzYW1lPXNvcnRLZXk9PT1iLmRhdGFzZXQuc29ydDsKIHNvcnRLZXk9Yi5kYXRhc2V0LnNvcnQ7CiBzb3J0RGlyPXNhbWU/KHNvcnREaXI9PT0nYXNjJz8nZGVzYyc6J2FzYycpOihiLmRhdGFzZXQuZGlyfHwnZGVzYycpOwogcmVuZGVyKCk7Cn0pKTsKWydxJywndG9wJywnbWluSW5kZXgnLCdtaW5BZmYnXS5mb3JFYWNoKGlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuYWRkRXZlbnRMaXN0ZW5lcihpZD09PSdxJz8naW5wdXQnOidjaGFuZ2UnLHJlbmRlcikpOwpyZW5kZXIoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPg==</script>
+<section class="fpmarket" id="mercado-fp"><div class="card">
+<h2>FP y oficios técnicos: también hay mucha demanda</h2>
+<p>Para comparar rutas con datos y no con tópicos: la Formación Profesional tiene un peso muy importante en las ofertas de empleo, especialmente en perfiles técnicos.</p>
+<div class="fpmarket-kpis">
+<div class="fpmarket-kpi"><strong>41,42 %</strong><span>de las ofertas analizadas en Canarias en 2024 pedían FP de Grado Medio o Superior.</span></div>
+<div class="fpmarket-kpi"><strong>18,79 %</strong><span>pedían titulación universitaria en Canarias en el mismo indicador.</span></div>
+<div class="fpmarket-kpi"><strong>30,80 %</strong><span>pedían específicamente FP de Grado Superior en Canarias.</span></div>
+</div>
+<div aria-label="Comparación visual" class="fpbar"><span class="fp"></span><span class="uni"></span></div>
+<p class="tiny"><strong>Verde:</strong> FP GM+GS (41,42 %) · <strong>Violeta:</strong> universidad (18,79 %). Son porcentajes sobre ofertas de empleo, no sobre toda la población ocupada.</p>
+<h3 style="margin-top:24px">¿Qué ofrecen ahora algunas profesiones técnicas?</h3>
+<p class="small">Datos de ofertas publicadas en InfoJobs durante 2025. “Competencia” indica el número aproximado de personas inscritas por vacante: cuanto menor es, menos candidatos compiten por cada puesto.</p>
+<div class="tablewrap fpmarket-table">
+<table>
+<thead><tr><th>Profesión</th><th>Vacantes 2025</th><th>Candidatos / vacante</th><th>Salario bruto medio ofertado</th></tr></thead>
+<tbody>
+<tr><td>🔧 Mecánico/a de vehículos</td><td>11.091</td><td>23</td><td><strong>28.122 €</strong></td></tr>
+<tr><td>⚡ Electricista</td><td>8.179</td><td>31</td><td><strong>26.861 €</strong></td></tr>
+<tr><td>❄️ Climatización / refrigeración / aire acondicionado</td><td>3.208</td><td><strong>14</strong></td><td><strong>29.790 €</strong></td></tr>
+<tr><td>🚰 Fontanero/a</td><td>2.913</td><td>19</td><td><strong>27.027 €</strong></td></tr>
+<tr><td>🧱 Obrero/a de construcción</td><td>4.580</td><td>52</td><td><strong>27.001 €</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="fpmarket-cards">
+<div class="fpmarket-card"><h3>❄️ Climatización destaca</h3><p>3.208 vacantes, solo 14 candidatos por vacante y 29.790 € brutos anuales ofertados de media.</p></div>
+<div class="fpmarket-card"><h3>🔧 Familias industriales</h3><p>A los cuatro años, las tasas de afiliación de GS son especialmente altas en Fabricación Mecánica (81,8 %), Instalación y Mantenimiento (80,5 %), Informática (76,6 %), Automoción (75,3 %) y Electricidad/Electrónica (74,0 %).</p></div>
+<div class="fpmarket-card"><h3>🧭 La conclusión</h3><p>FP no significa “menos oportunidades”. Universidad y FP preparan para trabajos distintos. La pregunta útil es qué profesión quieres ejercer y cuál es la ruta más directa para llegar a ella.</p></div>
+</div>
+</div>
+</section>
+<section id="cfgs"><div class="card">
+<details class="compact-disclosure" id="cfgsDisclosure">
+<summary>
+<div>
+<span class="compact-icon">🧰</span>
+<div>
+<strong>5 · Explorar CFGS</strong>
+<small>Buscador de Ciclos Formativos de Grado Superior · La Palma</small>
+</div>
+</div>
+<span aria-hidden="true" class="compact-plus">+</span>
+</summary>
+<div class="compact-body">
+<p>Con el Título de Bachiller puedes acceder a un Ciclo Formativo de Grado Superior. Después puedes incorporarte al trabajo o acceder a la universidad; si quieres mejorar admisión universitaria desde CFGS, la fórmula es <strong>media del ciclo + a×M1 + b×M2</strong>.</p>
+<div class="degree-tools no-print">
+<input id="fpSearch" placeholder="Buscar ciclo, centro o municipio…" type="search"/>
+<select id="fpArea"><option value="">Todas las áreas</option></select>
+</div>
+<div class="filter-status" id="fpStatus"></div>
+<div class="fpgrid" id="fpGrid"></div>
+<div class="actions no-print">
+<a class="btn secondary" href="https://www.gobiernodecanarias.org/educacion/centroseducativos/buscador-centros-openlayers/" rel="noopener" target="_blank">Comprobar oferta oficial de centros</a>
+</div>
+<div class="notice">La oferta incluida aquí procede de la planificación usada como referencia en la guía de 4.º ESO. Para solicitar plaza en 2027-28 habrá que comprobar la oferta real del curso.</div>
+</div>
+</details>
+</div></section>
+<section id="plan"><div class="card">
+<h2>6 · Mi Plan A, B y C</h2>
+<p>La preinscripción no debería improvisarse después de conocer la nota. Déjala pensada antes.</p>
+<div class="grid3">
+<label>Plan A<input id="pa" placeholder="Ej. Medicina ULL"/></label>
+<label>Plan B<input id="pb" placeholder="Ej. Enfermería ULL / ULPGC"/></label>
+<label>Plan C<input id="pc" placeholder="Ej. CFGS relacionado"/></label>
+</div>
+<div class="grid2" style="margin-top:12px">
+<label>Mi nota simulada / objetivo<textarea id="pnota" placeholder="Nota de acceso, nota de admisión y materias que más me ponderan…"></textarea></label>
+<label>Acciones que tengo que hacer<textarea id="pacciones" placeholder="PAU, preinscripción, beca, alojamiento, prueba específica, solicitud CFGS…"></textarea></label>
+</div>
+<div class="actions no-print"><button id="buildPlan">Generar resumen</button><button class="secondary" onclick="window.print()">Imprimir / guardar PDF</button></div>
+<div class="planout" id="planOut"></div>
+</div></section>
+<section><div class="card sourcebox">
+<h3>Fuentes y criterio de uso</h3>
+<p>Esta web combina el material de Orientación del IES Luis Cobiella Cuevas con fuentes oficiales actuales: normativa PAU del Gobierno de Canarias, ULL, ULPGC y QEDU del Ministerio. Los cortes ULPGC de 2026-27 y 2025-26 se muestran como referencia histórica; los cortes ULL se consultan directamente en su tabla oficial porque la universidad los publica en PDF/Drive. Las notas de corte nunca garantizan plaza futura.</p>
+</div></section>
+</main>
+<div class="mobile-overlay" id="mobOverlay"></div>
+<div class="mobile-sheet" id="mobSheet">
+<h3 style="display:flex;justify-content:space-between;align-items:center">Más <button class="secondary" id="mobClose" style="width:40px;padding:0">×</button></h3>
+<div class="mobile-more">
+<a href="#ruta">🧭 Mi ruta</a><a href="#plan">✓ Mi plan</a>
+</div>
+</div>
+<div class="mobile-nav">
+<a href="#pau"><span class="micon">∑</span><span>PAU</span></a>
+<a href="#simulador"><span class="micon">🧮</span><span>Simular</span></a>
+<a href="#grados"><span class="micon">🎓</span><span>Grados</span></a>
+<a href="#cfgs"><span class="micon">🧰</span><span>CFGS</span></a>
+<button id="mobMore"><span class="micon">•••</span><span>Más</span></button>
+</div>
+<script>
+(()=>{
+const degreeData=[{"u": "ULPGC", "degree": "Historia", "branch": "Artes y Humanidades", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Filología Hispánica", "branch": "Artes y Humanidades", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Lenguas Modernas", "branch": "Artes y Humanidades", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Traducción e Interpretación: Inglés-Alemán", "branch": "Artes y Humanidades", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Doble Grado Traducción: Inglés-Alemán + Inglés-Francés", "branch": "Artes y Humanidades", "cut26": 7.34, "cut25": 11.606}, {"u": "ULPGC", "degree": "Doble Grado Traducción: Inglés-Alemán + Turismo", "branch": "Artes y Humanidades", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Traducción e Interpretación: Inglés-Francés", "branch": "Artes y Humanidades", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Enfermería (Fuerteventura)", "branch": "Ciencias de la Salud", "cut26": 10.53, "cut25": 10.986}, {"u": "ULPGC", "degree": "Enfermería (Gran Canaria)", "branch": "Ciencias de la Salud", "cut26": 11.39, "cut25": 11.81}, {"u": "ULPGC", "degree": "Enfermería (Lanzarote)", "branch": "Ciencias de la Salud", "cut26": 10.63, "cut25": 10.846}, {"u": "ULPGC", "degree": "Fisioterapia", "branch": "Ciencias de la Salud", "cut26": 10.921, "cut25": 10.942}, {"u": "ULPGC", "degree": "Medicina", "branch": "Ciencias de la Salud", "cut26": 12.495, "cut25": 12.594}, {"u": "ULPGC", "degree": "Veterinaria", "branch": "Ciencias de la Salud", "cut26": 11.04, "cut25": 11.174}, {"u": "ULPGC", "degree": "Psicología (no presencial)", "branch": "Ciencias de la Salud", "cut26": 8.491, "cut25": null}, {"u": "ULPGC", "degree": "Arquitectura", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ciencia e Ingeniería de Datos", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Biomédica", "branch": "Ingeniería y Arquitectura", "cut26": 9.93, "cut25": 10.666}, {"u": "ULPGC", "degree": "Ingeniería Civil", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería en Diseño Industrial y Desarrollo de Productos", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Eléctrica", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Electrónica Industrial y Automática", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Física y Matemáticas", "branch": "Ingeniería y Arquitectura", "cut26": 9.843, "cut25": 7.775}, {"u": "ULPGC", "degree": "Ingeniería Geomática", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Informática", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Mecánica", "branch": "Ingeniería y Arquitectura", "cut26": 7.93, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería en Organización Industrial", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Doble Grado Ingeniería en Organización Industrial + ADE", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Química", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería Química Industrial", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería en Tecnología Naval", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ingeniería de Tecnologías de Telecomunicación", "branch": "Ingeniería y Arquitectura", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Administración y Dirección de Empresas", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Doble Grado ADE + Turismo", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Doble Grado ADE + Derecho", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Ciencias de la Actividad Física y del Deporte", "branch": "Ciencias Sociales y Jurídicas", "cut26": 9.878, "cut25": 9.872}, {"u": "ULPGC", "degree": "Derecho", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Economía", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Educación Infantil", "branch": "Ciencias Sociales y Jurídicas", "cut26": 9.504, "cut25": 9.826}, {"u": "ULPGC", "degree": "Doble Grado Educación Infantil + Primaria", "branch": "Ciencias Sociales y Jurídicas", "cut26": 10.603, "cut25": 11.524}, {"u": "ULPGC", "degree": "Educación Primaria", "branch": "Ciencias Sociales y Jurídicas", "cut26": 9.914, "cut25": 10.111}, {"u": "ULPGC", "degree": "Educación Primaria (no presencial)", "branch": "Ciencias Sociales y Jurídicas", "cut26": 7.156, "cut25": 6.77}, {"u": "ULPGC", "degree": "Educación Social", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Geografía y Ordenación del Territorio", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": null}, {"u": "ULPGC", "degree": "Relaciones Laborales y Recursos Humanos", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Relaciones Laborales y RRHH (no presencial)", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Seguridad y Control de Riesgos (no presencial)", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Trabajo Social", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Trabajo Social (no presencial)", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Turismo (Gran Canaria)", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Turismo (Lanzarote)", "branch": "Ciencias Sociales y Jurídicas", "cut26": 5.0, "cut25": 5.0}, {"u": "ULPGC", "degree": "Biotecnología", "branch": "Ciencias", "cut26": 10.88, "cut25": 10.873}, {"u": "ULPGC", "degree": "Ciencias del Mar", "branch": "Ciencias", "cut26": 6.052, "cut25": 5.0}, {"u": "ULL", "degree": "Bellas Artes", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Conservación y Restauración de Bienes Culturales", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Diseño", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Español: Lengua y Literatura", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Estudios Clásicos", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Estudios Francófonos Aplicados", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Estudios Ingleses", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Filosofía", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Historia", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Historia del Arte", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Bellas Artes y Diseño", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Español: Lengua y Literatura y Estudios Clásicos", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Estudios Ingleses y Estudios Francófonos Aplicados", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Historia y Geografía y Ordenación del Territorio", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Historia e Historia del Arte", "branch": "Artes y Humanidades", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Biología", "branch": "Ciencias", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ciencias Ambientales", "branch": "Ciencias", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Física", "branch": "Ciencias", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Matemáticas", "branch": "Ciencias", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Química", "branch": "Ciencias", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Enfermería", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Farmacia", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Nutrición Humana y Dietética", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Fisioterapia", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Logopedia", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Medicina", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Psicología", "branch": "Ciencias de la Salud", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Administración y Dirección de Empresas", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Antropología Social y Cultural", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ciencias de la Actividad Física y del Deporte", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Contabilidad y Finanzas", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Derecho", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Economía", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Geografía y Ordenación del Territorio", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Maestro/a en Educación Infantil", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Maestro/a en Educación Primaria", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Pedagogía", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Periodismo", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Relaciones Laborales", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Sociología", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Trabajo Social", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Turismo", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Derecho y Relaciones Laborales", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Sociología y Antropología Social y Cultural", "branch": "Ciencias Sociales y Jurídicas", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Arquitectura Técnica", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ingeniería Agrícola y del Medio Rural", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ingeniería Civil", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ingeniería Electrónica Industrial y Automática", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ingeniería Informática", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ingeniería Mecánica", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Ingeniería Química Industrial", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Náutica y Transporte Marítimo", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Tecnologías Marinas", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}, {"u": "ULL", "degree": "Doble Grado en Náutica y Transporte Marítimo y Tecnologías Marinas", "branch": "Ingeniería y Arquitectura", "cut26": null, "cut25": null}];
+const fpData=[{"municipio": "El Paso", "centro": "IES El Paso", "nivel": "GS", "ciclo": "Mantenimiento de Instalaciones Térmicas y de Fluidos", "area": "tecnico"}, {"municipio": "Los Llanos de Aridane", "centro": "IES Eusebio Barreto Lorenzo", "nivel": "GS", "ciclo": "Integración Social (semipresencial)", "area": "social"}, {"municipio": "Los Llanos de Aridane", "centro": "IFPA Los Llanos de Aridane", "nivel": "GS", "ciclo": "Gestión Forestal y del Medio Natural", "area": "ambiente"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Administración y Finanzas", "area": "gestion"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Administración y Finanzas (semipresencial)", "area": "gestion"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Gestión de Ventas y Espacios Comerciales", "area": "gestion"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Marketing y Publicidad", "area": "gestion"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Estética Integral y Bienestar", "area": "imagen"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Administración de Sistemas Informáticos en Red", "area": "informatica"}, {"municipio": "Los Llanos de Aridane", "centro": "IES José María Pérez Pulido", "nivel": "GS", "ciclo": "Desarrollo de Aplicaciones Web", "area": "informatica"}, {"municipio": "Puntagorda", "centro": "IES Puntagorda", "nivel": "GS", "ciclo": "Integración Social (semipresencial)", "area": "social"}, {"municipio": "Puntagorda", "centro": "IES Puntagorda", "nivel": "GS", "ciclo": "Educación Infantil", "area": "social"}, {"municipio": "San Andrés y Sauces", "centro": "IES Cándido Marante Expósito", "nivel": "GS", "ciclo": "Educación Infantil", "area": "social"}, {"municipio": "San Andrés y Sauces", "centro": "IES Cándido Marante Expósito", "nivel": "GS", "ciclo": "Integración Social", "area": "social"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Acondicionamiento Físico", "area": "deporte"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Enseñanza y Animación Sociodeportiva", "area": "deporte"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Administración y Finanzas", "area": "gestion"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Administración y Finanzas (semipresencial)", "area": "gestion"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Administración y Finanzas + Asistencia a la Dirección (doble titulación)", "area": "gestion"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Gestión Forestal y del Medio Natural (semipresencial)", "area": "ambiente"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Sistemas Electrotécnicos y Automatizados", "area": "tecnico"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Energías Renovables", "area": "tecnico"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Gestión de Alojamientos Turísticos", "area": "turismo"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Guía, Información y Asistencias Turísticas", "area": "turismo"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Guía, Información y Asistencias Turísticas + Agencias de Viajes y Gestión de Eventos (doble titulación)", "area": "turismo"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Dietética", "area": "salud"}, {"municipio": "Santa Cruz de La Palma", "centro": "CIFP Virgen de las Nieves", "nivel": "GS", "ciclo": "Higiene Bucodental", "area": "salud"}, {"municipio": "Villa de Mazo", "centro": "IES Villa de Mazo", "nivel": "GS", "ciclo": "Automoción", "area": "tecnico"}];
+
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>n==null?'—':Number(n).toFixed(3).replace('.',',');
+
+function num(id){
+ const v=parseFloat(document.getElementById(id).value.replace?.(',','.') ?? document.getElementById(id).value);
+ return Number.isFinite(v)?v:null;
+}
+
+// Calculator
+function calculate(){
+ const bach=num('bachAvg');
+ const fgs=['fg1','fg2','fg3','fg4'].map(num);
+ const out=document.getElementById('calcOut');
+ if(bach==null || fgs.some(x=>x==null)){
+   out.innerHTML='<div class="score">—</div><strong>Completa la media final de Bachillerato y las cuatro notas de la Fase General de la PAU.</strong>';
+   return;
+ }
+ const cfg=fgs.reduce((a,b)=>a+b,0)/4;
+ const access=.6*bach+.4*cfg;
+ const candidates=[];
+
+ // La materia obligatoria de modalidad puede formar parte de la fase general
+ // y, además, ponderar para un grado concreto. Es la misma nota PAU.
+ const modName=(document.getElementById('fg4name').value||'Materia obligatoria de modalidad').trim();
+ const modGrade=fgs[3];
+ const modWeight=parseFloat(document.getElementById('fg4w').value)||0;
+ if(modGrade>=5 && modWeight>0){
+   candidates.push({name:modName,g:modGrade,w:modWeight,add:modGrade*modWeight});
+ }
+
+ // Otras materias PAU ponderables
+ for(let i=1;i<=4;i++){
+   const g=num('m'+i+'g')??0;
+   const w=parseFloat(document.getElementById('m'+i+'w').value)||0;
+   const name=document.getElementById('m'+i+'n').value.trim()||('Materia '+i);
+   if(g>=5 && w>0)candidates.push({name,g,w,add:g*w});
+ }
+ candidates.sort((a,b)=>b.add-a.add);
+ const best=candidates.slice(0,2);
+ const adm=Math.min(14,access+best.reduce((s,x)=>s+x.add,0));
+ const valid=cfg>=4 && access>=5;
+ out.innerHTML=`
+   <div class="score">${adm.toFixed(3).replace('.',',')}</div>
+   <strong>Nota de admisión simulada</strong>
+   <p class="small"><b>Media Bachillerato:</b> ${bach.toFixed(2).replace('.',',')} · <b>Fase General PAU:</b> ${cfg.toFixed(3).replace('.',',')} · <b>Nota de acceso:</b> ${access.toFixed(3).replace('.',',')}</p>
+   <p class="small">${best.length?'<b>Dos mejores ponderaciones:</b> '+best.map(x=>esc(x.name)+' '+x.g.toFixed(2).replace('.',',')+' × '+String(x.w).replace('.',',')+' = +'+x.add.toFixed(2).replace('.',',')).join(' · '):'No has añadido materias ponderables con nota PAU ≥5.'}</p>
+   <p class="small" style="color:${valid?'#20763b':'#b42318'}"><b>${valid?'✓':'⚠'}</b> ${valid?'La simulación reúne el requisito general de acceso.':'Revisa: Fase General PAU ≥4 y nota de acceso ≥5.'}</p>`;
+}
+document.getElementById('calcBtn').addEventListener('click',calculate);
+document.getElementById('fillExample').addEventListener('click',()=>{
+ const vals={
+   bachAvg:'8.20',
+   fg1:'7.8',
+   fg2:'8.1',
+   fg3:'8.7',
+   fg4name:'Matemáticas II',
+   fg4:'8.9',
+   m1n:'Biología',m1g:'9',
+   m2n:'Química',m2g:'8.5',
+   m3n:'Física',m3g:'7.9',
+   m4n:'Dibujo Técnico II',m4g:'7.2'
+ };
+ Object.entries(vals).forEach(([k,v])=>document.getElementById(k).value=v);
+ document.getElementById('fg4w').value='.2';
+ ['m1w','m2w','m3w','m4w'].forEach(id=>document.getElementById(id).value='.2');
+ calculate();
+});
+
+// Degree explorer
+const branches=[...new Set(degreeData.map(x=>x.branch))].sort((a,b)=>a.localeCompare(b,'es'));
+const bsel=document.getElementById('degreeBranch');
+branches.forEach(b=>{const o=document.createElement('option');o.value=o.textContent=b;bsel.appendChild(o)});
+const ds=document.getElementById('degreeSearch'),du=document.getElementById('degreeUni'),dc=document.getElementById('degreeCut');
+function renderDegrees(){
+ const q=norm(ds.value),uni=du.value,br=bsel.value,min=dc.value?Number(dc.value):null;
+ const arr=degreeData.filter(x=>(!q||norm(x.degree+' '+x.branch).includes(q))&&(!uni||x.u===uni)&&(!br||x.branch===br)&&(min==null||x.cut26!=null&&x.cut26>=min));
+ document.getElementById('degreeStatus').textContent=arr.length+' titulaciones mostradas';
+ document.getElementById('degreeGrid').innerHTML=arr.map(x=>{
+   let trend='';
+   if(x.cut26!=null&&x.cut25!=null){
+     const d=x.cut26-x.cut25,cl=Math.abs(d)<.02?'flat':d>0?'up':'down',sym=Math.abs(d)<.02?'≈':d>0?'↑':'↓';
+     trend=`<span class="trend ${cl}">${sym} ${Math.abs(d).toFixed(3).replace('.',',')}</span>`;
+   }
+   const ull=x.u==='ULL';
+   return `<article class="degree-card">
+    <div class="uni"><span class="badge">${x.u}</span>${trend}</div>
+    <h3>${esc(x.degree)}</h3><div class="branch">${esc(x.branch)}</div>
+    ${ull?`<div class="cutbox"><div class="cut"><b>Oficial</b><span>Corte 2026-27</span></div><div class="cut"><b>PDF ULL</b><span>consulta directa</span></div></div>`
+    :`<div class="cutbox"><div class="cut"><b>${fmt(x.cut26)}</b><span>Corte 2026-27</span></div><div class="cut"><b>${fmt(x.cut25)}</b><span>Corte 2025-26</span></div></div>`}
+    <p class="small">${ull?'La ULL publica el corte oficial en su documento actualizado a 30/09/2026.':'Datos de cupo general publicados por la ULPGC. Úsalos como referencia, no como garantía.'}</p>
+    <div class="actions no-print">
+     ${ull?'<a class="btn secondary" target="_blank" rel="noopener" href="https://www.ull.es/admision-becas/pau/notas-de-corte/">Ver corte ULL</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.ull.es/admision-becas/pau/ponderaciones-las-titulaciones-la-ull/">Ponderaciones</a>':
+     '<a class="btn secondary" target="_blank" rel="noopener" href="https://sie.ulpgc.es/notascorte">Ver fuente</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.ulpgc.es/sites/default/files/ArchivosULPGC/gestion-academica/ponderaciones_2026.pdf">Ponderaciones</a>'}
+    </div>
+   </article>`;
+ }).join('');
+}
+[ds,du,bsel,dc].forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',renderDegrees));
+renderDegrees();
+
+// FP GS
+const areaNames={informatica:'Informática',tecnico:'Técnico-industrial',salud:'Salud',social:'Social/Educación',gestion:'Gestión/Comercio',imagen:'Imagen/Estética',deporte:'Deporte',ambiente:'Medio ambiente/Agraria',turismo:'Turismo/Hostelería'};
+const areas=[...new Set(fpData.map(x=>x.area))].sort();
+const fpa=document.getElementById('fpArea');areas.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=areaNames[a]||a;fpa.appendChild(o)});
+const fps=document.getElementById('fpSearch');
+function renderFP(){
+ const q=norm(fps.value),a=fpa.value;
+ const arr=fpData.filter(x=>(!q||norm(x.ciclo+' '+x.centro+' '+x.municipio).includes(q))&&(!a||x.area===a));
+ document.getElementById('fpStatus').textContent=arr.length+' ciclos de Grado Superior de referencia';
+ document.getElementById('fpGrid').innerHTML=arr.map(x=>`<article class="fpitem"><h3>${esc(x.ciclo)}</h3><div class="where">${esc(x.centro)} · ${esc(x.municipio)}</div><span class="pill">${esc(areaNames[x.area]||x.area)}</span></article>`).join('');
+}
+fps.addEventListener('input',renderFP);fpa.addEventListener('change',renderFP);renderFP();
+
+// Plan
+document.getElementById('buildPlan').addEventListener('click',()=>{
+ const v=id=>(document.getElementById(id).value||'').trim()||'—';
+ const out=document.getElementById('planOut');out.className='planout show';
+ out.innerHTML=`<h3>Mi estrategia después de 2.º Bachillerato</h3>
+ <p><b>Plan A:</b> ${esc(v('pa'))}</p><p><b>Plan B:</b> ${esc(v('pb'))}</p><p><b>Plan C:</b> ${esc(v('pc'))}</p>
+ <p><b>Nota / objetivo:</b><br>${esc(v('pnota')).replace(/\n/g,'<br>')}</p>
+ <p><b>Acciones:</b><br>${esc(v('pacciones')).replace(/\n/g,'<br>')}</p>`;
+ out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+// Mobile more
+const mo=document.getElementById('mobOverlay'),ms=document.getElementById('mobSheet');
+const toggle=o=>{mo.classList.toggle('show',o);ms.classList.toggle('show',o);document.body.style.overflow=o?'hidden':''};
+document.getElementById('mobMore').addEventListener('click',()=>toggle(true));
+document.getElementById('mobClose').addEventListener('click',()=>toggle(false));
+mo.addEventListener('click',()=>toggle(false));ms.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+})();
+</script>
+<script>
+
+document.querySelectorAll('.urank-table').forEach(table=>{
+ const tbody=table.querySelector('tbody');
+ const card=table.closest('.card');
+ const controls=[...card.querySelectorAll('[data-sort]')];
+ const val=(row,key)=>Number(row.dataset[key]||0);
+ function sortTable(key,dir){
+   const rows=[...tbody.querySelectorAll('tr')];
+   rows.sort((a,b)=>dir==='asc'?val(a,key)-val(b,key):val(b,key)-val(a,key));
+   rows.forEach(r=>tbody.appendChild(r));
+   card.querySelectorAll('.bbva-sortbar button').forEach(b=>b.classList.toggle('active',b.dataset.sort===key));
+ }
+ controls.forEach(btn=>btn.addEventListener('click',()=>sortTable(btn.dataset.sort,btn.dataset.dir||'desc')));
+ sortTable('employment','desc');
+});
+
+</script>
+<script>
+(()=>{
+ const details=document.getElementById('urankingDetails');
+ const frame=document.getElementById('urankingFrame');
+ const payload=document.getElementById('urankingEmbeddedData');
+ let loaded=false;
+ details?.addEventListener('toggle',()=>{
+   if(details.open && !loaded && frame && payload){
+     const binary=atob(payload.textContent.trim());
+     const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+     frame.srcdoc=new TextDecoder('utf-8').decode(bytes);
+     loaded=true;
+   }
+ });
+})();
+</script>
+</body></html>
