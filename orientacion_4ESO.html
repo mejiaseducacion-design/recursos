@@ -417,7 +417,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   gap:14px;padding:3px 0;min-height:66px
 }
 .compact-disclosure>summary::-webkit-details-marker{display:none}
-.compact-disclosure>summary>div{display:flex;align-items:center;gap:13px;min-width:0}
+.compact-disclosure>summary>span:not(.compact-plus){display:flex;align-items:center;gap:13px;min-width:0}
 .compact-icon{
   width:46px;height:46px;display:flex;align-items:center;justify-content:center;
   border-radius:15px;background:#eef6ff;font-size:1.35rem;flex:0 0 auto
@@ -502,10 +502,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Cuestionario vocacional: versión depurada sin registros obligatorios */
 #cuestionarios .quiz-grid{
-  grid-template-columns:minmax(280px,560px);
+  grid-template-columns:minmax(0,560px);
   justify-content:start;
 }
 #cuestionarios .quiz-card{min-height:0}
+.profile-heading{font-size:1rem;margin:.15rem 0 .45rem}
+@media print{.mobile-nav,.mobile-sheet,.mobile-overlay,.backtop{display:none!important}body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -521,7 +523,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <a class="btn secondary" href="#fp">Explorar FP</a>
 <a class="btn secondary" href="guia_familias.html" rel="noopener" target="_blank">Guía para familias</a>
 </div>
-<div aria-label="Recorrido de orientación" class="journey">
+<div aria-label="Recorrido de orientación" class="journey" role="group">
 <div class="journey-step active" data-stage="1"><b>1 · Conócete</b><span>Intereses y tests</span></div>
 <div class="journey-step" data-stage="2"><b>2 · Explora</b><span>Rutas y estudios</span></div>
 <div class="journey-step" data-stage="3"><b>3 · Compara</b><span>Centros y fechas</span></div>
@@ -839,7 +841,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="fpmarket-kpi"><strong>18,79 %</strong><span>pedían titulación universitaria en Canarias en el mismo indicador.</span></div>
 <div class="fpmarket-kpi"><strong>30,80 %</strong><span>pedían específicamente FP de Grado Superior en Canarias.</span></div>
 </div>
-<div aria-label="Comparación visual" class="fpbar"><span class="fp"></span><span class="uni"></span></div>
+<div aria-hidden="true" class="fpbar"><span class="fp"></span><span class="uni"></span></div>
 <p class="tiny"><strong>Verde:</strong> FP GM+GS (41,42 %) · <strong>Violeta:</strong> universidad (18,79 %). Son porcentajes sobre ofertas de empleo, no sobre toda la población ocupada.</p>
 <h3 style="margin-top:24px">¿Qué ofrecen ahora algunas profesiones técnicas?</h3>
 <p class="small">Datos de ofertas publicadas en InfoJobs durante 2025. “Competencia” indica el número aproximado de personas inscritas por vacante: cuanto menor es, menos candidatos compiten por cada puesto.</p>
@@ -864,67 +866,67 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="fp"><div class="card">
 <h2>7 · Formación Profesional: qué estudiar y en qué puedes trabajar</h2>
 <p>Aquí tienes las 13 familias profesionales de TodoFP. Puedes buscar por ciclo, especialización o salida profesional.</p>
-<div class="filters no-print"><input id="profileSearch" placeholder="Buscar: ciberseguridad, marketing, enfermería…" type="search"/><select id="profileArea"><option value="">Todos los campos</option><option>Ciencia y salud</option><option>Deporte y actividad física</option><option>Empresa, comercio y gestión</option><option>Imagen, estética y diseño</option><option>Informática y tecnología</option><option>Medio ambiente y agraria</option><option>Social y educación</option><option>Turismo, cocina y servicios</option><option>Técnico-industrial</option></select></div>
+<div class="filters no-print"><input aria-label="Buscar familias profesionales" id="profileSearch" placeholder="Buscar: ciberseguridad, marketing, enfermería…" type="search"/><select aria-label="Filtrar familias por campo de interés" id="profileArea"><option value="">Todos los campos</option><option>Ciencia y salud</option><option>Deporte y actividad física</option><option>Empresa, comercio y gestión</option><option>Imagen, estética y diseño</option><option>Informática y tecnología</option><option>Medio ambiente y agraria</option><option>Social y educación</option><option>Turismo, cocina y servicios</option><option>Técnico-industrial</option></select></div>
 <p class="small" id="profileCount"></p>
 <div class="profile-grid" id="profileGrid"><article class="profile-card" data-area="Informática y tecnología" data-hay="informática y comunicaciones informática y tecnología informática de oficina informática y comunicaciones sistemas microinformáticos y redes administración de sistemas informáticos en red desarrollo de aplicaciones multiplataforma desarrollo de aplicaciones web ciberseguridad en entornos de las tecnologías de la información desarrollo de aplicaciones en lenguaje python desarrollo de videojuegos y realidad virtual inteligencia artificial y big data montaje y mantenimiento de sistemas microinformáticos instalación de sistemas y transmisión de datos digitalización y operación documental">
 <details><summary><span class="prof-icon">💻</span><span><strong>Informática y Comunicaciones</strong><small>Informática y tecnología</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Informática de Oficina</li><li>Informática y Comunicaciones</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Sistemas Microinformáticos y Redes</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Administración de Sistemas Informáticos en Red</li><li>Desarrollo de Aplicaciones Multiplataforma</li><li>Desarrollo de Aplicaciones Web</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Ciberseguridad en Entornos de las Tecnologías de la Información</li><li>Desarrollo de Aplicaciones en Lenguaje Python</li><li>Desarrollo de Videojuegos y Realidad Virtual</li><li>Inteligencia Artificial y Big Data</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Montaje y mantenimiento de sistemas microinformáticos</li><li>Instalación de sistemas y transmisión de datos</li><li>Digitalización y operación documental</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Montaje y mantenimiento de sistemas microinformáticos</li><li>Instalación de sistemas y transmisión de datos</li><li>Digitalización y operación documental</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Técnico-industrial" data-hay="electricidad y electrónica técnico-industrial electricidad y electrónica fabricación de elementos metálicos instalaciones electrotécnicas y mecánica instalaciones de telecomunicaciones instalaciones eléctricas y automáticas automatización y robótica industrial electromedicina clínica mantenimiento electrónico sistemas electrotécnicos y automatizados sistemas de telecomunicaciones e informáticos ciberseguridad en entornos de las tecnologías de operación implementación de redes 5g instalación y mantenimiento de sistemas conectados a internet (iot) robótica colaborativa sistemas de señalización y telecomunicaciones ferroviarias instalaciones eléctricas de baja tensión montaje de antenas y sistemas de comunicación mantenimiento de equipos eléctricos y electrónicos">
 <details><summary><span class="prof-icon">⚡</span><span><strong>Electricidad y Electrónica</strong><small>Técnico-industrial</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Electricidad y Electrónica</li><li>Fabricación de Elementos Metálicos</li><li>Instalaciones Electrotécnicas y Mecánica</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Instalaciones de Telecomunicaciones</li><li>Instalaciones Eléctricas y Automáticas</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Automatización y Robótica Industrial</li><li>Electromedicina Clínica</li><li>Mantenimiento Electrónico</li><li>Sistemas Electrotécnicos y Automatizados</li><li>Sistemas de Telecomunicaciones e Informáticos</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Ciberseguridad en Entornos de las Tecnologías de Operación</li><li>Implementación de redes 5G</li><li>Instalación y mantenimiento de sistemas conectados a internet (IoT)</li><li>Robótica Colaborativa</li><li>Sistemas de señalización y telecomunicaciones ferroviarias</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Instalaciones eléctricas de baja tensión</li><li>Montaje de antenas y sistemas de comunicación</li><li>Mantenimiento de equipos eléctricos y electrónicos</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Instalaciones eléctricas de baja tensión</li><li>Montaje de antenas y sistemas de comunicación</li><li>Mantenimiento de equipos eléctricos y electrónicos</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Técnico-industrial" data-hay="transporte y mantenimiento de vehículos técnico-industrial mantenimiento de embarcaciones deportivas y de recreo mantenimiento de vehículos carrocería conducción de vehículos de transporte por carretera electromecánica de maquinaria electromecánica de vehículos automóviles mantenimiento de embarcaciones de recreo mantenimiento de estructuras de madera y mobiliario de embarcaciones de recreo mantenimiento de material rodante ferroviario montaje de estructuras e instalación de sistemas aeronáuticos automoción mantenimiento aeromecánico de aviones con motor de pistón mantenimiento aeromecánico de aviones con motor de turbina mantenimiento aeromecánico de helicópteros con motor de pistón mantenimiento aeromecánico de helicópteros con motor de turbina mantenimiento de sistemas electrónicos y aviónicos de aeronaves aeronaves pilotadas de forma remota - drones inspección técnica y peritación de siniestros en vehículos mantenimiento de vehículos híbridos y eléctricos mantenimiento avanzado de material rodante ferroviario mantenimiento y seguridad en sistemas de vehículos híbridos y eléctricos mantenimiento mecánico, eléctrico y electrónico vinculado al transporte carrocería y electromecánica mantenimiento de embarcaciones y sistemas de transporte">
 <details><summary><span class="prof-icon">🚗</span><span><strong>Transporte y Mantenimiento de Vehículos</strong><small>Técnico-industrial</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Mantenimiento de Embarcaciones Deportivas y de Recreo</li><li>Mantenimiento de Vehículos</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Carrocería</li><li>Conducción de Vehículos de Transporte por Carretera</li><li>Electromecánica de Maquinaria</li><li>Electromecánica de Vehículos Automóviles</li><li>Mantenimiento de Embarcaciones de Recreo</li><li>Mantenimiento de Estructuras de Madera y Mobiliario de Embarcaciones de Recreo</li><li>Mantenimiento de Material Rodante Ferroviario</li><li>Montaje de Estructuras e Instalación de Sistemas Aeronáuticos</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Automoción</li><li>Mantenimiento Aeromecánico de Aviones con Motor de Pistón</li><li>Mantenimiento Aeromecánico de Aviones con Motor de Turbina</li><li>Mantenimiento Aeromecánico de Helicópteros con Motor de Pistón</li><li>Mantenimiento Aeromecánico de Helicópteros con Motor de Turbina</li><li>Mantenimiento de Sistemas Electrónicos y Aviónicos de Aeronaves</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Aeronaves pilotadas de forma remota - Drones</li><li>Inspección Técnica y Peritación de Siniestros en Vehículos</li><li>Mantenimiento de Vehículos Híbridos y Eléctricos</li><li>Mantenimiento avanzado de material rodante ferroviario</li><li>Mantenimiento y Seguridad en Sistemas de Vehículos Híbridos y Eléctricos</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Mantenimiento mecánico, eléctrico y electrónico vinculado al transporte</li><li>Carrocería y electromecánica</li><li>Mantenimiento de embarcaciones y sistemas de transporte</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Mantenimiento mecánico, eléctrico y electrónico vinculado al transporte</li><li>Carrocería y electromecánica</li><li>Mantenimiento de embarcaciones y sistemas de transporte</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Ciencia y salud" data-hay="sanidad ciencia y salud cuidados auxiliares de enfermería emergencias sanitarias farmacia y parafarmacia anatomía patológica y citodiagnóstico audiología protésica dietética documentación y administración sanitarias higiene bucodental imagen para el diagnóstico y medicina nuclear laboratorio clínico y biomédico ortoprótesis y productos de apoyo prótesis dentales radioterapia y dosimetría atención primaria, comunitaria y especializada transporte y emergencias sanitarias teleasistencia y coordinación de urgencias">
 <details><summary><span class="prof-icon">🩺</span><span><strong>Sanidad</strong><small>Ciencia y salud</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Cuidados Auxiliares de Enfermería</li><li>Emergencias Sanitarias</li><li>Farmacia y Parafarmacia</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Anatomía Patológica y Citodiagnóstico</li><li>Audiología Protésica</li><li>Dietética</li><li>Documentación y Administración Sanitarias</li><li>Higiene Bucodental</li><li>Imagen para el Diagnóstico y Medicina Nuclear</li><li>Laboratorio Clínico y Biomédico</li><li>Ortoprótesis y Productos de Apoyo</li><li>Prótesis Dentales</li><li>Radioterapia y Dosimetría</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Atención primaria, comunitaria y especializada</li><li>Transporte y emergencias sanitarias</li><li>Teleasistencia y coordinación de urgencias</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Atención primaria, comunitaria y especializada</li><li>Transporte y emergencias sanitarias</li><li>Teleasistencia y coordinación de urgencias</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Social y educación" data-hay="servicios socioculturales y a la comunidad social y educación actividades domésticas y limpieza de edificios atención a personas en situación de dependencia animación sociocultural y turística educación infantil formación para la movilidad segura y sostenible integración social mediación comunicativa promoción de igualdad de género atención a personas en situación de dependencia ayuda a domicilio y asistencia personal apoyo en educación especial y teleasistencia">
 <details><summary><span class="prof-icon">🤝</span><span><strong>Servicios Socioculturales y a la Comunidad</strong><small>Social y educación</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Actividades Domésticas y Limpieza de Edificios</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Atención a Personas en Situación de Dependencia</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Animación Sociocultural y Turística</li><li>Educación Infantil</li><li>Formación para la Movilidad Segura y Sostenible</li><li>Integración Social</li><li>Mediación Comunicativa</li><li>Promoción de Igualdad de Género</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Atención a personas en situación de dependencia</li><li>Ayuda a domicilio y asistencia personal</li><li>Apoyo en educación especial y teleasistencia</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Atención a personas en situación de dependencia</li><li>Ayuda a domicilio y asistencia personal</li><li>Apoyo en educación especial y teleasistencia</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Deporte y actividad física" data-hay="actividades físicas y deportivas deporte y actividad física acceso y conservación en instalaciones deportivas actividades ecuestres guía en el medio natural y de tiempo libre acondicionamiento físico enseñanza y animación sociodeportiva control y apoyo en instalaciones deportivas monitorización y guía de actividades actividades ecuestres y en el medio natural">
 <details><summary><span class="prof-icon">🏃</span><span><strong>Actividades Físicas y Deportivas</strong><small>Deporte y actividad física</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Acceso y Conservación en Instalaciones Deportivas</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Actividades Ecuestres</li><li>Guía en el Medio Natural y de Tiempo Libre</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Acondicionamiento Físico</li><li>Enseñanza y Animación Sociodeportiva</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Control y apoyo en instalaciones deportivas</li><li>Monitorización y guía de actividades</li><li>Actividades ecuestres y en el medio natural</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Control y apoyo en instalaciones deportivas</li><li>Monitorización y guía de actividades</li><li>Actividades ecuestres y en el medio natural</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Empresa, comercio y gestión" data-hay="administración y gestión empresa, comercio y gestión informática de oficina servicios administrativos gestión administrativa administración y finanzas asistencia a la dirección auxiliar de oficina y archivo digitalización y operación documental tareas administrativas y de información">
 <details><summary><span class="prof-icon">📊</span><span><strong>Administración y Gestión</strong><small>Empresa, comercio y gestión</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Informática de Oficina</li><li>Servicios Administrativos</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Gestión Administrativa</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Administración y Finanzas</li><li>Asistencia a la Dirección</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Auxiliar de oficina y archivo</li><li>Digitalización y operación documental</li><li>Tareas administrativas y de información</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Auxiliar de oficina y archivo</li><li>Digitalización y operación documental</li><li>Tareas administrativas y de información</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Empresa, comercio y gestión" data-hay="comercio y marketing empresa, comercio y gestión servicios comerciales actividades comerciales comercialización de productos alimentarios comercio internacional gestión de ventas y espacios comerciales marketing y publicidad transporte y logística comercio electrónico posicionamiento en buscadores (seo/sem) y comunicación en redes sociales redacción de contenidos digitales para marketing y ventas sociales venta, promoción y atención al cliente gestión de stocks y almacenes logística y contenidos comerciales digitales">
 <details><summary><span class="prof-icon">🛒</span><span><strong>Comercio y Marketing</strong><small>Empresa, comercio y gestión</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Servicios Comerciales</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Actividades Comerciales</li><li>Comercialización de Productos Alimentarios</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Comercio Internacional</li><li>Gestión de Ventas y Espacios Comerciales</li><li>Marketing y Publicidad</li><li>Transporte y Logística</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Comercio Electrónico</li><li>Posicionamiento en buscadores (SEO/SEM) y comunicación en redes sociales</li><li>Redacción de contenidos digitales para marketing y ventas sociales</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Venta, promoción y atención al cliente</li><li>Gestión de stocks y almacenes</li><li>Logística y contenidos comerciales digitales</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Venta, promoción y atención al cliente</li><li>Gestión de stocks y almacenes</li><li>Logística y contenidos comerciales digitales</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Turismo, cocina y servicios" data-hay="hostelería y turismo turismo, cocina y servicios actividades de panadería y pastelería alojamiento y lavandería cocina y restauración cocina y gastronomía comercialización de productos alimentarios servicios en restauración agencias de viajes y gestión de eventos dirección de cocina dirección de servicios de restauración gestión de alojamientos turísticos guía, información y asistencias turísticas coordinación del personal en reuniones profesionales, congresos, ferias, exposiciones y eventos panadería y bollería artesanales panadería, pastelería y cocina servicios de restauración alojamiento, lavandería y atención turística">
 <details><summary><span class="prof-icon">🏨</span><span><strong>Hostelería y Turismo</strong><small>Turismo, cocina y servicios</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Actividades de Panadería y Pastelería</li><li>Alojamiento y Lavandería</li><li>Cocina y Restauración</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Cocina y Gastronomía</li><li>Comercialización de Productos Alimentarios</li><li>Servicios en Restauración</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Agencias de Viajes y Gestión de Eventos</li><li>Dirección de Cocina</li><li>Dirección de Servicios de Restauración</li><li>Gestión de Alojamientos Turísticos</li><li>Guía, Información y Asistencias Turísticas</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Coordinación del personal en reuniones profesionales, congresos, ferias, exposiciones y eventos</li><li>Panadería y Bollería Artesanales</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Panadería, pastelería y cocina</li><li>Servicios de restauración</li><li>Alojamiento, lavandería y atención turística</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Panadería, pastelería y cocina</li><li>Servicios de restauración</li><li>Alojamiento, lavandería y atención turística</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Imagen, estética y diseño" data-hay="imagen personal imagen, estética y diseño peluquería y estética estética y belleza peluquería y cosmética capilar asesoría de imagen personal y corporativa caracterización y maquillaje profesional estética integral y bienestar estilismo y dirección de peluquería termalismo y bienestar estética, maquillaje, depilación y manicura peluquería y tratamientos capilares atención y asesoramiento en empresas del sector">
 <details><summary><span class="prof-icon">💇</span><span><strong>Imagen Personal</strong><small>Imagen, estética y diseño</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Peluquería y Estética</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Estética y Belleza</li><li>Peluquería y Cosmética Capilar</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Asesoría de Imagen Personal y Corporativa</li><li>Caracterización y Maquillaje Profesional</li><li>Estética Integral y Bienestar</li><li>Estilismo y Dirección de Peluquería</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Termalismo y Bienestar</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Estética, maquillaje, depilación y manicura</li><li>Peluquería y tratamientos capilares</li><li>Atención y asesoramiento en empresas del sector</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Estética, maquillaje, depilación y manicura</li><li>Peluquería y tratamientos capilares</li><li>Atención y asesoramiento en empresas del sector</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Medio ambiente y agraria" data-hay="agraria medio ambiente y agraria actividades agropecuarias agro-jardinería y composiciones florales aprovechamientos forestales actividades ecuestres aprovechamiento y conservación del medio natural jardinería y floristería producción agroecológica producción agropecuaria ganadería y asistencia en sanidad animal gestión forestal y del medio natural paisajismo y medio rural floristería y arte floral trabajos agrícolas, ganaderos y forestales jardinería, viveros y floristería conservación y aprovechamiento del medio natural">
 <details><summary><span class="prof-icon">🌱</span><span><strong>Agraria</strong><small>Medio ambiente y agraria</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Actividades Agropecuarias</li><li>Agro-jardinería y Composiciones Florales</li><li>Aprovechamientos Forestales</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Actividades Ecuestres</li><li>Aprovechamiento y Conservación del Medio Natural</li><li>Jardinería y Floristería</li><li>Producción Agroecológica</li><li>Producción Agropecuaria</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Ganadería y Asistencia en Sanidad Animal</li><li>Gestión Forestal y del Medio Natural</li><li>Paisajismo y Medio Rural</li></ul></div><div class="levelbox"><span class="lev ce">Especialización</span><ul><li>Floristería y Arte Floral</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Trabajos agrícolas, ganaderos y forestales</li><li>Jardinería, viveros y floristería</li><li>Conservación y aprovechamiento del medio natural</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Trabajos agrícolas, ganaderos y forestales</li><li>Jardinería, viveros y floristería</li><li>Conservación y aprovechamiento del medio natural</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Técnico-industrial" data-hay="madera, mueble y corcho técnico-industrial carpintería y mueble carpintería y mueble instalación y amueblamiento procesado y transformación de la madera diseño y amueblamiento carpintería, montaje y ensamblado acabados, barnizado y lacado operación de maquinaria de madera y fabricación de muebles">
 <details><summary><span class="prof-icon">🪵</span><span><strong>Madera, Mueble y Corcho</strong><small>Técnico-industrial</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Carpintería y Mueble</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Carpintería y Mueble</li><li>Instalación y Amueblamiento</li><li>Procesado y Transformación de la Madera</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Diseño y Amueblamiento</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Carpintería, montaje y ensamblado</li><li>Acabados, barnizado y lacado</li><li>Operación de maquinaria de madera y fabricación de muebles</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Carpintería, montaje y ensamblado</li><li>Acabados, barnizado y lacado</li><li>Operación de maquinaria de madera y fabricación de muebles</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article><article class="profile-card" data-area="Imagen, estética y diseño" data-hay="artes gráficas imagen, estética y diseño artes gráficas impresión gráfica postimpresión y acabados gráficos preimpresión digital diseño y edición de publicaciones impresas y multimedia diseño y gestión de la producción gráfica reprografía y producción gráfica impresión offset, digital y serigrafía manipulado, acabados y producción gráfica">
 <details><summary><span class="prof-icon">🖨️</span><span><strong>Artes Gráficas</strong><small>Imagen, estética y diseño</small></span><span class="openhint">Abrir ▾</span></summary>
 <div class="profile-body"><div class="levelgrid"><div class="levelbox"><span class="lev gb">Grado Básico</span><ul><li>Artes Gráficas</li></ul></div><div class="levelbox"><span class="lev gm">Grado Medio</span><ul><li>Impresión Gráfica</li><li>Postimpresión y Acabados Gráficos</li><li>Preimpresión Digital</li></ul></div><div class="levelbox"><span class="lev gs">Grado Superior</span><ul><li>Diseño y Edición de Publicaciones Impresas y Multimedia</li><li>Diseño y Gestión de la Producción Gráfica</li></ul></div></div>
-<h4>Ejemplos de salidas profesionales</h4><ul class="jobs"><li>Reprografía y producción gráfica</li><li>Impresión offset, digital y serigrafía</li><li>Manipulado, acabados y producción gráfica</li></ul>
+<h3 class="profile-heading">Ejemplos de salidas profesionales</h3><ul class="jobs"><li>Reprografía y producción gráfica</li><li>Impresión offset, digital y serigrafía</li><li>Manipulado, acabados y producción gráfica</li></ul>
 <p class="tiny">Fuente: folleto «Perfiles profesionales» de TodoFP. Los ejemplos no sustituyen la ficha oficial completa de cada título.</p></div></details></article></div>
 <div class="actions no-print"><a class="btn" href="https://www.todofp.es/orientacion-profesional/notengoclaroqueestudiar/perfiles-profesionales.html" rel="noopener" target="_blank">Perfiles profesionales · TodoFP</a><a class="btn secondary" href="https://www.todofp.es/orientacion-profesional/notengoclaroqueestudiar.html" rel="noopener" target="_blank">DecideFP</a></div>
 </div></section>
-<section id="lapalma"><div class="card"><details class="compact-disclosure"><summary><div><span class="compact-icon">🗺️</span><div><strong>FP en La Palma · referencia 2026-27</strong><small>Buscador de ciclos, centros y municipios · abrir para explorar la oferta</small></div></div><span aria-hidden="true" class="compact-plus">+</span></summary><div class="compact-body">
+<section id="lapalma"><div class="card"><details class="compact-disclosure"><summary><span><span class="compact-icon">🗺️</span><span><strong>FP en La Palma · referencia 2026-27</strong><small>Buscador de ciclos, centros y municipios · abrir para explorar la oferta</small></span></span><span aria-hidden="true" class="compact-plus">+</span></summary><div class="compact-body">
 <h2>8 · FP en La Palma · referencia 2026-27</h2>
 <p>La planificación previa de 2026-27 sirve como <strong>radar</strong>, no como garantía de la oferta 2027-28. Comprueba siempre el curso real en el buscador oficial.</p>
-<div class="filters no-print"><input id="fpSearch" placeholder="Buscar ciclo, centro o municipio…" type="search"/><select id="fpLevel"><option value="">GM y GS</option><option value="GM">Solo GM</option><option value="GS">Solo GS</option></select><select id="fpArea"><option value="">Todas las áreas</option><option value="informatica">Informática</option><option value="tecnico">Técnico-industrial</option><option value="salud">Salud</option><option value="social">Social/Educación</option><option value="gestion">Gestión/Comercio</option><option value="imagen">Imagen/Estética</option><option value="deporte">Deporte</option><option value="ambiente">Medio ambiente/Agraria</option><option value="turismo">Turismo/Hostelería</option></select></div>
+<div class="filters no-print"><input aria-label="Buscar ciclos, centros o municipios de La Palma" id="fpSearch" placeholder="Buscar ciclo, centro o municipio…" type="search"/><select aria-label="Filtrar ciclos por nivel" id="fpLevel"><option value="">GM y GS</option><option value="GM">Solo GM</option><option value="GS">Solo GS</option></select><select aria-label="Filtrar ciclos por área" id="fpArea"><option value="">Todas las áreas</option><option value="informatica">Informática</option><option value="tecnico">Técnico-industrial</option><option value="salud">Salud</option><option value="social">Social/Educación</option><option value="gestion">Gestión/Comercio</option><option value="imagen">Imagen/Estética</option><option value="deporte">Deporte</option><option value="ambiente">Medio ambiente/Agraria</option><option value="turismo">Turismo/Hostelería</option></select></div>
 <p class="small" id="fpCount"></p><div class="fpgrid" id="fpGrid"></div>
 </div></details></div></section>
 <section id="buscador"><div class="finder">
@@ -1035,7 +1037,7 @@ function renderBach(){
      <div class="subject-box"><h3>${d.emoji} ${esc(d.title)}</h3><p>${esc(d.intro)}</p></div>
      <div class="subject-box" style="margin-top:12px"><h3>Materias que aparecen como obligatorias</h3><ul>${d.obligatorias.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${d.note?`<p class="small">${esc(d.note)}</p>`:''}</div>
    </div>
-   <div>${blocks}<div class="subject-box" style="margin-top:12px"><h3>Optativa común</h3><p>Además, debes elegir <strong>1 optativa común</strong> de la oferta del centro.</p><select id="optativaSelect" style="width:100%"><option value="">— Elige una —</option>${optativas.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+   <div>${blocks}<div class="subject-box" style="margin-top:12px"><h3>Optativa común</h3><p>Además, debes elegir <strong>1 optativa común</strong> de la oferta del centro.</p><select aria-label="Optativa común de primero de Bachillerato" id="optativaSelect" style="width:100%"><option value="">— Elige una —</option>${optativas.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
 <p class="small" style="margin-top:9px">Este desplegable refleja las <strong>optativas comunes del plan del centro</strong> que has aportado, incluyendo Segunda Lengua Extranjera I y Juegos y Deportes Tradicionales de Canarias.</p>
 <div id="bachPreview" class="plan-preview"><strong>Tu selección aparecerá aquí.</strong></div></div></div>
  </div>`;
@@ -1073,7 +1075,7 @@ function renderFP(){
  const q=norm(fps.value), lev=fpl.value, ar=fpa.value;
  const items=fpData.filter(x=>(!q||norm(x.ciclo+' '+x.centro+' '+x.municipio).includes(q))&&(!lev||x.nivel===lev)&&(!ar||x.area===ar));
  fpc.textContent=items.length+' opciones de referencia encontradas';
- fpg.innerHTML=items.map(x=>`<article class="fpitem"><span class="level">${esc(x.nivel)}</span><h4>${esc(x.ciclo)}</h4><div class="where">${esc(x.centro)} · ${esc(x.municipio)}</div><div style="margin-top:7px"><span class="pill">${esc(areaNames[x.area]||x.area)}</span></div></article>`).join('')||'<p>No hay resultados.</p>';
+ fpg.innerHTML=items.map(x=>`<article class="fpitem"><span class="level">${esc(x.nivel)}</span><h3 class="profile-heading">${esc(x.ciclo)}</h3><div class="where">${esc(x.centro)} · ${esc(x.municipio)}</div><div style="margin-top:7px"><span class="pill">${esc(areaNames[x.area]||x.area)}</span></div></article>`).join('')||'<p>No hay resultados.</p>';
 }
 fps.addEventListener('input',renderFP);fpl.addEventListener('change',renderFP);fpa.addEventListener('change',renderFP);renderFP();
 
@@ -1136,20 +1138,19 @@ curTabs.forEach(b=>b.addEventListener('click',()=>{
 curSearch?.addEventListener('input',refreshCurriculum);
 refreshCurriculum();
 
+// Inicializar la navegación cuando todos sus elementos estén disponibles.
+document.addEventListener('DOMContentLoaded',()=>{
 // UX final: progreso, navegación móvil y botón arriba
 const stageMap=[
   {stage:1,ids:['empieza','intereses','cuestionarios']},
   {stage:2,ids:['rutas','bachillerato','materias','fp']},
-  {stage:3,ids:['lapalma','buscador','especiales','fechas','recursos']},
+  {stage:3,ids:['empleabilidad','mercado-fp','lapalma','buscador','especiales','fechas','recursos']},
   {stage:4,ids:['miplan']}
 ];
 const journeySteps=[...document.querySelectorAll('.journey-step')];
 const journeyBar=document.getElementById('journeyBar');
 const backTop=document.getElementById('backTop');
-const mobileSheet=document.getElementById('mobileSheet');
-const mobileOverlay=document.getElementById('mobileOverlay');
-const mobileMore=document.getElementById('mobileMore');
-const mobileClose=document.getElementById('mobileClose');
+
 
 function currentSectionId(){
   const secs=[...document.querySelectorAll('main section[id]')];
@@ -1172,23 +1173,43 @@ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{up
 window.addEventListener('resize',updateUX);
 updateUX();
 
+
+const overlay=document.getElementById('mobileOverlay');
+const sheet=document.getElementById('mobileSheet');
+const more=document.getElementById('mobileMore');
+const close=document.getElementById('mobileClose');
+let previousOverflow='';
 function setSheet(open){
-  mobileSheet?.classList.toggle('show',open);
-  mobileOverlay?.classList.toggle('show',open);
-  mobileOverlay?.setAttribute('aria-hidden',open?'false':'true');
-  document.body.style.overflow=open?'hidden':'';
+ if(sheet.classList.contains('show')===open)return;
+ if(open)previousOverflow=document.body.style.overflow;
+ sheet.classList.toggle('show',open);
+ overlay.classList.toggle('show',open);
+ sheet.setAttribute('aria-hidden',String(!open));
+ more.setAttribute('aria-expanded',String(open));
+ document.body.style.overflow=open?'hidden':previousOverflow;
+ document.querySelectorAll('body > header, body > nav, body > main, body > footer, .mobile-nav, #backTop').forEach(e=>e.inert=open);
+ if(open)close.focus();else more.focus({preventScroll:true});
 }
-mobileMore?.addEventListener('click',()=>setSheet(true));
-mobileClose?.addEventListener('click',()=>setSheet(false));
-mobileOverlay?.addEventListener('click',()=>setSheet(false));
-mobileSheet?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setSheet(false)));
+more.addEventListener('click',()=>setSheet(true));
+close.addEventListener('click',()=>setSheet(false));
+overlay.addEventListener('click',()=>setSheet(false));
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setSheet(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
+sheet.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ const items=[...sheet.querySelectorAll('a[href],button:not([disabled])')];
+ const first=items[0],last=items[items.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+window.addEventListener('resize',()=>{if(innerWidth>760)setSheet(false)});
 backTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+});
 
 })();
 </script>
 <div aria-hidden="true" class="mobile-overlay" id="mobileOverlay"></div>
-<div aria-label="Más secciones" aria-modal="true" class="mobile-sheet" id="mobileSheet" role="dialog">
+<div aria-label="Más secciones" aria-modal="true" aria-hidden="true" class="mobile-sheet" id="mobileSheet" role="dialog">
 <div class="mobile-sheet-header">
 <h3>Más secciones</h3>
 <button aria-label="Cerrar" class="mobile-close" id="mobileClose">×</button>
@@ -1198,6 +1219,8 @@ backTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})
 <a href="#cuestionarios">🧠 Cuestionarios</a>
 <a href="#rutas">🛤️ Rutas</a>
 <a href="#materias">📝 Materias</a>
+<a href="#empleabilidad">🎓 Universidad y empleo</a>
+<a href="#mercado-fp">🧰 FP y empleo</a>
 <a href="#lapalma">📍 FP La Palma</a>
 <a href="#buscador">🗺️ Buscador</a>
 <a href="#especiales">🎨 Otras rutas</a>
@@ -1206,12 +1229,12 @@ backTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})
 <a href="guia_familias.html" rel="noopener" target="_blank">👨‍👩‍👧 Familias</a>
 </div>
 </div>
-<div aria-label="Navegación rápida móvil" class="mobile-nav">
+<div aria-label="Navegación rápida móvil" class="mobile-nav" role="navigation">
 <a data-mobile-link="empieza" href="#empieza"><span class="micon">⌂</span><span>Inicio</span></a>
 <a data-mobile-link="bachillerato" href="#bachillerato"><span class="micon">🎓</span><span>Bach.</span></a>
 <a data-mobile-link="fp" href="#fp"><span class="micon">🧰</span><span>FP</span></a>
 <a data-mobile-link="miplan" href="#miplan"><span class="micon">✓</span><span>Mi plan</span></a>
-<button id="mobileMore" type="button"><span class="micon">•••</span><span>Más</span></button>
+<button aria-controls="mobileSheet" aria-expanded="false" id="mobileMore" type="button"><span class="micon">•••</span><span>Más</span></button>
 </div>
 <button aria-label="Volver arriba" class="backtop" id="backTop">↑</button>
 <script>
@@ -1223,9 +1246,6 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{pas
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){const st=window.scrollTo.bind(window);window.scrollTo=(a,b)=>typeof a==='object'?st({...a,behavior:'auto'}):st(a,b);const si=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){return si.call(this,typeof o==='object'?{...o,behavior:'auto'}:o)}}
 const bt=$('bachTabs');
 if(bt){bt.setAttribute('role','tablist');const bs=[...bt.querySelectorAll('button')];const sync=()=>bs.forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.classList.contains('active'))});sync();new MutationObserver(sync).observe(bt,{subtree:true,attributes:true,attributeFilter:['class']})}
-const sh=$('mobileSheet');
-if(sh){new MutationObserver(()=>{if(sh.classList.contains('show'))$('mobileClose').focus();else $('mobileMore')?.focus()}).observe(sh,{attributes:true,attributeFilter:['class']});
-sh.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...sh.querySelectorAll('a,button')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}})}
 const K='orienta4eso_plan_v1',ids=['p1','p2','p3','pa','pb','pc','centrosPlan','accionesPlan'];
 const rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
 const wr=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};

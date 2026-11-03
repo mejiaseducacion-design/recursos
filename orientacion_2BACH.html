@@ -43,7 +43,7 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 .score{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;letter-spacing:-.05em;line-height:1}
 .weight-grid{display:grid;grid-template-columns:1.5fr .7fr .7fr;gap:8px;align-items:end;margin-top:10px}
 .degree-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.degree-tools input{max-width:330px;margin:0}.degree-tools select{max-width:260px;margin:0}
-.degree-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.degree-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
 .degree-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:22px;padding:17px;display:flex;flex-direction:column;min-height:225px}
 .degree-card .uni{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.72rem;font-weight:750}
@@ -55,7 +55,7 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 .filter-status{font-size:.88rem;color:var(--muted);margin:8px 0 12px}
 .pau-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.pau-step{padding:16px;border-radius:20px;background:#fafafa;border:1px solid rgba(0,0,0,.06)}.pau-step b{display:block;margin-bottom:5px}
 .viewer{margin-top:14px;border:1px solid rgba(0,0,0,.08);border-radius:22px;overflow:hidden;background:#f7f7f9}.viewer iframe{width:100%;height:620px;border:0;display:block}
-.fpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:11px}.fpitem{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:15px}.fpitem .where{color:var(--muted);font-size:.87rem}.pill{display:inline-flex;padding:4px 8px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.72rem;font-weight:700;margin-top:8px}
+.fpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:11px}.fpitem{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:15px}.fpitem .where{color:var(--muted);font-size:.87rem}.pill{display:inline-flex;padding:4px 8px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.72rem;font-weight:700;margin-top:8px}
 .tablewrap{overflow:auto;border:1px solid rgba(0,0,0,.07);border-radius:20px;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid rgba(0,0,0,.06);text-align:left}th{background:#fafafa}
 .planout{display:none;margin-top:14px;padding:18px;border-radius:21px;background:#f2f8ff}.planout.show{display:block}
 .sourcebox{font-size:.84rem;color:var(--muted)}
@@ -155,7 +155,7 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
   gap:14px;padding:4px 0;min-height:64px
 }
 .compact-disclosure>summary::-webkit-details-marker{display:none}
-.compact-disclosure>summary>div{display:flex;align-items:center;gap:13px;min-width:0}
+.compact-summary-main{display:flex;align-items:center;gap:13px;min-width:0}
 .compact-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#eef8f1;font-size:1.35rem;flex:0 0 auto}
 .compact-disclosure summary strong{display:block;font-size:clamp(1.1rem,2.2vw,1.35rem)}
 .compact-disclosure summary small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
@@ -272,6 +272,15 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
   }
   .ponder-links-inline .btn,.pau-ponder-links .btn{width:100%}
 }
+/* Mantener las tarjetas dentro de su contenedor en pantallas estrechas. */
+.compact-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:normal}
+@media(max-width:760px){
+ .mobile-sheet{max-height:72vh;max-height:calc(100dvh - 102px - env(safe-area-inset-bottom));overflow:auto;bottom:calc(82px + env(safe-area-inset-bottom))}
+ .mobile-nav{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,113,227,.35);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -431,10 +440,10 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 <div class="degree-collapsible-body">
 <p class="small"><strong>ULPGC:</strong> notas de corte oficiales del cupo general 2026-27 y referencia 2025-26 cuando está disponible. <strong>ULL:</strong> catálogo actual de grados con acceso directo a sus tablas oficiales de cortes y ponderaciones.</p>
 <div class="degree-tools no-print">
-<input id="degreeSearch" placeholder="Buscar: medicina, informática, magisterio…" type="search"/>
-<select id="degreeUni"><option value="">ULL + ULPGC</option><option>ULL</option><option>ULPGC</option></select>
-<select id="degreeBranch"><option value="">Todas las ramas</option></select>
-<select id="degreeCut"><option value="">Cualquier corte</option><option value="10">≥ 10</option><option value="11">≥ 11</option><option value="12">≥ 12</option></select>
+<input aria-label="Buscar grados universitarios" id="degreeSearch" placeholder="Buscar: medicina, informática, magisterio…" type="search"/>
+<select aria-label="Filtrar grados por universidad" id="degreeUni"><option value="">ULL + ULPGC</option><option>ULL</option><option>ULPGC</option></select>
+<select aria-label="Filtrar grados por rama" id="degreeBranch"><option value="">Todas las ramas</option></select>
+<select aria-label="Filtrar grados por nota de corte mínima" id="degreeCut"><option value="">Cualquier corte</option><option value="10">≥ 10</option><option value="11">≥ 11</option><option value="12">≥ 12</option></select>
 </div>
 <div class="filter-status" id="degreeStatus"></div>
 <div class="degree-grid" id="degreeGrid"></div>
@@ -487,7 +496,7 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 <div class="fpmarket-kpi"><strong>18,79 %</strong><span>pedían titulación universitaria en Canarias en el mismo indicador.</span></div>
 <div class="fpmarket-kpi"><strong>30,80 %</strong><span>pedían específicamente FP de Grado Superior en Canarias.</span></div>
 </div>
-<div aria-label="Comparación visual" class="fpbar"><span class="fp"></span><span class="uni"></span></div>
+<div aria-hidden="true" class="fpbar"><span class="fp"></span><span class="uni"></span></div>
 <p class="tiny"><strong>Verde:</strong> FP GM+GS (41,42 %) · <strong>Violeta:</strong> universidad (18,79 %). Son porcentajes sobre ofertas de empleo, no sobre toda la población ocupada.</p>
 <h3 style="margin-top:24px">¿Qué ofrecen ahora algunas profesiones técnicas?</h3>
 <p class="small">Datos de ofertas publicadas en InfoJobs durante 2025. “Competencia” indica el número aproximado de personas inscritas por vacante: cuanto menor es, menos candidatos compiten por cada puesto.</p>
@@ -513,20 +522,20 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 <section id="cfgs"><div class="card">
 <details class="compact-disclosure" id="cfgsDisclosure">
 <summary>
-<div>
+<h2 class="compact-summary-heading"><span class="compact-summary-main">
 <span class="compact-icon">🧰</span>
-<div>
+<span>
 <strong>5 · Explorar CFGS</strong>
 <small>Buscador de Ciclos Formativos de Grado Superior · La Palma</small>
-</div>
-</div>
-<span aria-hidden="true" class="compact-plus">+</span>
+</span>
+</span>
+<span aria-hidden="true" class="compact-plus">+</span></h2>
 </summary>
 <div class="compact-body">
 <p>Con el Título de Bachiller puedes acceder a un Ciclo Formativo de Grado Superior. Después puedes incorporarte al trabajo o acceder a la universidad; si quieres mejorar admisión universitaria desde CFGS, la fórmula es <strong>media del ciclo + a×M1 + b×M2</strong>.</p>
 <div class="degree-tools no-print">
-<input id="fpSearch" placeholder="Buscar ciclo, centro o municipio…" type="search"/>
-<select id="fpArea"><option value="">Todas las áreas</option></select>
+<input aria-label="Buscar ciclos, centros o municipios" id="fpSearch" placeholder="Buscar ciclo, centro o municipio…" type="search"/>
+<select aria-label="Filtrar ciclos por área" id="fpArea"><option value="">Todas las áreas</option></select>
 </div>
 <div class="filter-status" id="fpStatus"></div>
 <div class="fpgrid" id="fpGrid"></div>
@@ -558,18 +567,19 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 </div></section>
 </main>
 <div class="mobile-overlay" id="mobOverlay"></div>
-<div class="mobile-sheet" id="mobSheet">
-<h3 style="display:flex;justify-content:space-between;align-items:center">Más <button class="secondary" id="mobClose" style="width:40px;padding:0">×</button></h3>
+<div aria-label="Más secciones" aria-modal="true" aria-hidden="true" class="mobile-sheet" id="mobSheet" role="dialog">
+<h3 style="display:flex;justify-content:space-between;align-items:center">Más <button aria-label="Cerrar" class="secondary" id="mobClose" style="width:40px;padding:0">×</button></h3>
 <div class="mobile-more">
 <a href="#ruta">🧭 Mi ruta</a><a href="#plan">✓ Mi plan</a>
+<a href="#empleabilidad">🎓 Empleo universidad</a><a href="#mercado-fp">🧰 Empleo FP</a>
 </div>
 </div>
-<div class="mobile-nav">
+<div aria-label="Navegación rápida móvil" class="mobile-nav" role="navigation">
 <a href="#pau"><span class="micon">∑</span><span>PAU</span></a>
 <a href="#simulador"><span class="micon">🧮</span><span>Simular</span></a>
 <a href="#grados"><span class="micon">🎓</span><span>Grados</span></a>
 <a href="#cfgs"><span class="micon">🧰</span><span>CFGS</span></a>
-<button id="mobMore"><span class="micon">•••</span><span>Más</span></button>
+<button aria-controls="mobSheet" aria-expanded="false" id="mobMore" type="button"><span class="micon">•••</span><span>Más</span></button>
 </div>
 <script>
 (()=>{
@@ -594,7 +604,33 @@ function calculate(){
    out.innerHTML='<div class="score">—</div><strong>Completa la media final de Bachillerato y las cuatro notas de la Fase General de la PAU.</strong>';
    return;
  }
- const cfg=fgs.reduce((a,b)=>a+b,0)/4;
+  const gradeIds=['bachAvg','fg1','fg2','fg3','fg4','m1g','m2g','m3g','m4g'];
+  const invalid=gradeIds.filter(id=>{const input=document.getElementById(id),value=num(id);return input.validity.badInput || value!=null&&(value<0||value>10)});
+  gradeIds.forEach(id=>document.getElementById(id).removeAttribute('aria-invalid'));
+  if(invalid.length){
+    invalid.forEach(id=>document.getElementById(id).setAttribute('aria-invalid','true'));
+    out.innerHTML='<div class="score">—</div><strong>Las notas deben estar entre 0 y 10. Revisa los campos señalados.</strong>';
+    document.getElementById(invalid[0]).focus();return;
+  }
+  for(let i=1;i<=4;i++){
+    if(Number(document.getElementById('m'+i+'w').value)>0 && num('m'+i+'g')==null){
+      out.innerHTML='<div class="score">—</div><strong>Introduce la nota PAU de cada materia a la que has asignado ponderación.</strong>';
+      document.getElementById('m'+i+'g').focus();return;
+    }
+  }
+  const subjectKey=s=>norm(s).trim().replace(/\s+/g,' ');
+  const modality=subjectKey(document.getElementById('fg4name').value);
+  const seen=new Set(modality?[modality]:[]);
+  for(let i=1;i<=4;i++){
+    if(num('m'+i+'g')==null && !Number(document.getElementById('m'+i+'w').value))continue;
+    const key=subjectKey(document.getElementById('m'+i+'n').value);
+    if(key&&seen.has(key)){
+      out.innerHTML='<div class="score">—</div><strong>Una misma materia no puede contarse dos veces. Revisa los nombres de las materias.</strong>';
+      document.getElementById('m'+i+'n').focus();return;
+    }
+    if(key)seen.add(key);
+  }
+  const cfg=fgs.reduce((a,b)=>a+b,0)/4;
  const access=.6*bach+.4*cfg;
  const candidates=[];
 
@@ -619,7 +655,7 @@ function calculate(){
  const adm=Math.min(14,access+best.reduce((s,x)=>s+x.add,0));
  const valid=cfg>=4 && access>=5;
  out.innerHTML=`
-   <div class="score">${adm.toFixed(3).replace('.',',')}</div>
+   <div class="score">${valid?adm.toFixed(3).replace('.',','):'—'}</div>
    <strong>Nota de admisión simulada</strong>
    <p class="small"><b>Media Bachillerato:</b> ${bach.toFixed(2).replace('.',',')} · <b>Fase General PAU:</b> ${cfg.toFixed(3).replace('.',',')} · <b>Nota de acceso:</b> ${access.toFixed(3).replace('.',',')}</p>
    <p class="small">${best.length?'<b>Dos mejores ponderaciones:</b> '+best.map(x=>esc(x.name)+' '+x.g.toFixed(2).replace('.',',')+' × '+String(x.w).replace('.',',')+' = +'+x.add.toFixed(2).replace('.',',')).join(' · '):'No has añadido materias ponderables con nota PAU ≥5.'}</p>
@@ -701,12 +737,38 @@ document.getElementById('buildPlan').addEventListener('click',()=>{
  out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
-// Mobile more
-const mo=document.getElementById('mobOverlay'),ms=document.getElementById('mobSheet');
-const toggle=o=>{mo.classList.toggle('show',o);ms.classList.toggle('show',o);document.body.style.overflow=o?'hidden':''};
-document.getElementById('mobMore').addEventListener('click',()=>toggle(true));
-document.getElementById('mobClose').addEventListener('click',()=>toggle(false));
-mo.addEventListener('click',()=>toggle(false));ms.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+// Navegación móvil accesible
+
+const overlay=document.getElementById('mobOverlay');
+const sheet=document.getElementById('mobSheet');
+const more=document.getElementById('mobMore');
+const close=document.getElementById('mobClose');
+let previousOverflow='';
+function setSheet(open){
+ if(sheet.classList.contains('show')===open)return;
+ if(open)previousOverflow=document.body.style.overflow;
+ sheet.classList.toggle('show',open);
+ overlay.classList.toggle('show',open);
+ sheet.setAttribute('aria-hidden',String(!open));
+ more.setAttribute('aria-expanded',String(open));
+ document.body.style.overflow=open?'hidden':previousOverflow;
+ document.querySelectorAll('body > header, body > nav, body > main, body > footer, .mobile-nav, #backTop').forEach(e=>e.inert=open);
+ if(open)close.focus();else more.focus({preventScroll:true});
+}
+more.addEventListener('click',()=>setSheet(true));
+close.addEventListener('click',()=>setSheet(false));
+overlay.addEventListener('click',()=>setSheet(false));
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setSheet(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
+sheet.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ const items=[...sheet.querySelectorAll('a[href],button:not([disabled])')];
+ const first=items[0],last=items[items.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+window.addEventListener('resize',()=>{if(innerWidth>760)setSheet(false)});
+
 })();
 </script>
 <script>
