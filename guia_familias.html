@@ -3,85 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guía para familias · 4.º ESO · 2027-28</title>
+<meta name="description" content="Guía práctica para familias de 4.º ESO del IES Luis Cobiella Cuevas: conversación, elección de estudios, admisión, matrícula y enlaces oficiales.">
+<title>Guía para familias · 4.º ESO · IES Luis Cobiella Cuevas</title>
 <style>
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;margin:0;background:#f5f8fb;color:#163247;line-height:1.55}
-main{max-width:900px;margin:auto;padding:28px 16px 60px}
-header{background:#133f61;color:white;padding:30px 20px}
-header div{max-width:900px;margin:auto}
-h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.2rem)}
-.card{background:white;border:1px solid #d7e1e8;border-radius:16px;padding:20px;margin:16px 0}
-.warn{background:#fff7d6;border-color:#ffe28a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-.route{font-weight:800;background:#eef5fa;border-radius:12px;padding:12px;margin:8px 0}
-table{width:100%;border-collapse:collapse;background:white}
-th,td{padding:10px;border-bottom:1px solid #d7e1e8;text-align:left;vertical-align:top}
-th{background:#edf4f8}
-button{background:#1565c0;color:white;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
-.small{font-size:.9rem;color:#647684}
-@media print{button{display:none}body{background:white}.card{break-inside:avoid}}
+:root{
+  --bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;
+  --blue:#0071e3;--green:#248a3d;--purple:#7c3aed;--orange:#e88b00;--red:#b42318;
+  --shadow:0 18px 55px rgba(0,0,0,.07);--r:28px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{padding:54px 18px 42px;background:radial-gradient(circle at 82% 8%,#edf4ff 0,transparent 32%),linear-gradient(180deg,#fff,#f5f5f7);border-bottom:1px solid rgba(0,0,0,.05)}
+.wrap,main{max-width:1050px;margin:auto}
+.eyebrow{display:inline-flex;padding:7px 12px;border-radius:999px;background:#eef6ff;color:#0066cc;font-size:.8rem;font-weight:750}
+h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:.94;letter-spacing:-.05em;margin:18px 0 14px;max-width:900px}
+.lead{max-width:820px;font-size:clamp(1.05rem,2vw,1.32rem);color:var(--muted);line-height:1.42}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 17px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.secondary,button.secondary{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.1)}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{max-width:1050px;margin:auto;padding:8px 12px;display:flex;gap:4px;overflow:auto}.nav a{white-space:nowrap;color:#424245;font-weight:650;font-size:.88rem;padding:8px 10px;border-radius:999px}
+main{padding:26px 14px 80px}
+section{margin-bottom:22px;scroll-margin-top:70px}
+.card{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.055);border-radius:var(--r);padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--accent,var(--blue))}
+.blue{--accent:var(--blue)}.green{--accent:var(--green)}.purple{--accent:var(--purple)}.orange{--accent:var(--orange)}
+h2{font-size:clamp(1.85rem,4vw,3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 13px}
+h3{font-size:1.12rem;margin:.15rem 0 .5rem}
+.small{font-size:.9rem;color:var(--muted)}.tiny{font-size:.8rem;color:var(--muted)}
+.notice{margin-top:15px;padding:14px 16px;border-radius:19px;background:#fff8df;border:1px solid #f0dda1;color:#5a4600}
+.grid2,.grid3{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mini{padding:17px;border-radius:20px;background:#fafafa;border:1px solid rgba(0,0,0,.06)}
+.big{font-size:1.85rem;font-weight:800;letter-spacing:-.04em;color:var(--blue)}
+.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.question{padding:14px 15px;border-radius:18px;background:#fafafa;border:1px solid rgba(0,0,0,.06);font-weight:650}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+.node{padding:8px 11px;border-radius:999px;background:#f3f3f6;border:1px solid rgba(0,0,0,.07);font-weight:700;font-size:.86rem}.arrow{color:#8e8e93;font-weight:800}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.compare .mini ul{padding-left:1.05rem;margin:.4rem 0}.compare li{margin:.3rem 0}
+.paper-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.paper-step{padding:14px;border-radius:18px;background:#f7f7f9;border:1px solid rgba(0,0,0,.06)}
+.paper-step strong{display:block;margin-bottom:4px}
+.paper-step span{font-size:.83rem;color:var(--muted)}
+.checklist{padding-left:1.1rem}.checklist li{margin:.45rem 0}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.time{padding:14px;border-radius:18px;background:#fafafa;border:1px solid rgba(0,0,0,.06)}
+.time b{display:block;font-size:1rem;margin-bottom:4px}.time span{font-size:.84rem;color:var(--muted)}
+.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.linkcard{display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:16px;border-radius:20px;background:#fafafa;border:1px solid rgba(0,0,0,.06)}
+.linkcard .btn{margin-top:12px;align-self:flex-start}
+.context{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.context .mini strong{font-size:1.45rem;display:block;margin-bottom:3px}
+.printbox{margin-top:14px;padding:16px;border:2px dashed #d2d2d7;border-radius:20px;background:#fff}
+.mobile-nav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:78px}header{padding:38px 15px 30px}main{padding:18px 11px 32px}nav{display:none}.card{padding:21px 16px;border-radius:24px}
+ .grid2,.grid3,.questions,.compare,.paper-flow,.timeline,.linkgrid,.context{grid-template-columns:1fr}
+ h1{font-size:clamp(2.7rem,15vw,4.2rem)}
+ .mobile-nav{display:grid;position:fixed;left:9px;right:9px;bottom:9px;z-index:90;grid-template-columns:repeat(4,1fr);gap:3px;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border:1px solid rgba(0,0,0,.08);border-radius:21px;padding:7px;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+ .mobile-nav a{min-height:50px;padding:6px 2px;border-radius:14px;color:#555;font-size:.69rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center}.mobile-nav span:first-child{font-size:1.15rem}
+}
+@media print{nav,.no-print,.mobile-nav{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}section{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><div><h1>Después de 4.º ESO</h1><p>Guía rápida para familias · planificación 2027-28</p></div></header>
+<header>
+<div class="wrap">
+ <span class="eyebrow">IES Luis Cobiella Cuevas · Familias de 4.º ESO</span>
+ <h1>Acompañar sin decidir por ellos.</h1>
+ <p class="lead">Una guía breve para hablar en casa, comparar Bachillerato y FP y, sobre todo, no perder ningún trámite importante de solicitud, listas y matrícula.</p>
+ <div class="actions no-print">
+  <a class="btn" href="#hablar">Empezar por la conversación</a>
+  <a class="btn secondary" href="#papeles">Ir a los trámites</a>
+  <a class="btn secondary" href="orientacion_4ESO.html">Abrir guía del alumnado</a>
+  <button class="secondary" onclick="window.print()">Imprimir / guardar PDF</button>
+ </div>
+ <div class="notice"><strong>Curso 2027-28:</strong> las fechas oficiales todavía no se han publicado. En esta guía usamos el calendario 2026-27 como referencia para saber <em>cuándo estar atentos</em>; habrá que actualizarlo cuando Educación publique la nueva convocatoria.</div>
+</div>
+</header>
+
+<nav class="no-print"><div class="nav">
+<a href="#hablar">Hablar</a><a href="#rutas">Rutas</a><a href="#decidir">Decidir</a><a href="#papeles">Papeleos</a><a href="#fechas">Fechas</a><a href="#sintitulo">Sin título</a><a href="#enlaces">Enlaces</a><a href="#check">Checklist</a>
+</div></nav>
+
 <main>
-<div class="card warn"><strong>Fechas 2027-28 todavía no oficiales.</strong> Las ventanas que aparecen aquí se estiman a partir de los calendarios oficiales 2026-27. Conviene comprobar las convocatorias desde mediados de febrero de 2027.</div>
 
-<div class="card">
-<h2>¿Qué tiene que decidir mi hijo/a?</h2>
-<p>No necesita decidir su profesión para toda la vida. Sí conviene que termine 4.º con <strong>2-3 campos de interés</strong>, una ruta principal y al menos dos alternativas.</p>
-<div class="grid">
-<div><h3>Plan A</h3><p>La opción que más le encaja.</p></div>
-<div><h3>Plan B y C</h3><p>Opciones que también estaría dispuesto/a a cursar.</p></div>
+<section id="hablar"><div class="card blue">
+<h2>1 · Primero: una conversación de 20 minutos</h2>
+<p>No hace falta preguntarle «¿qué quieres ser de mayor?». Suele funcionar mejor hablar de <strong>cómo le gusta aprender, qué materias tolera bien y qué tipo de trabajo se imagina haciendo</strong>.</p>
+<div class="questions">
+ <div class="question">¿Qué asignaturas te interesan de verdad y cuáles se te dan razonablemente bien?</div>
+ <div class="question">¿Prefieres aprender estudiando teoría o haciendo cosas prácticas?</div>
+ <div class="question">¿Te ves trabajando con personas, ordenadores, máquinas, números, naturaleza…?</div>
+ <div class="question">¿Qué trabajos sabes seguro que NO te gustaría hacer?</div>
+ <div class="question">¿Estarías dispuesto/a a estudiar fuera de La Palma si hiciera falta?</div>
+ <div class="question">Si tu primera opción falla, ¿cuál sería una segunda opción que aceptarías de verdad?</div>
 </div>
+<div class="notice"><strong>Objetivo de la conversación:</strong> acabar con un <strong>Plan A, Plan B y Plan C</strong>. No con una profesión decidida para siempre.</div>
+</div></section>
+
+<section id="rutas"><div class="card green">
+<h2>2 · Las dos grandes rutas si obtiene el título de ESO</h2>
+<div class="grid2">
+ <div class="mini">
+  <h3>🎓 Bachillerato</h3>
+  <div class="route"><span class="node">ESO</span><span class="arrow">→</span><span class="node">Bachillerato</span><span class="arrow">→</span><span class="node">PAU / CFGS</span></div>
+  <p class="small">Interesa especialmente si disfruta estudiando materias académicas y contempla universidad. Pero Bachillerato <strong>también permite acceder a CFGS</strong>.</p>
+ </div>
+ <div class="mini">
+  <h3>🧰 Ciclo Formativo de Grado Medio</h3>
+  <div class="route"><span class="node">ESO</span><span class="arrow">→</span><span class="node">CFGM</span><span class="arrow">→</span><span class="node">CFGS</span><span class="arrow">→</span><span class="node">Trabajo / Universidad</span></div>
+  <p class="small">Interesa si aprende mejor de forma práctica o ya le atrae un sector profesional. <strong>Grado Medio no cierra puertas:</strong> abre el acceso a Grado Superior.</p>
+ </div>
+</div>
+</div></section>
+
+<section id="decidir"><div class="card purple">
+<h2>3 · ¿Qué debería mirar la familia antes de elegir?</h2>
+<div class="compare">
+ <div class="mini">
+  <h3>Si está pensando en Bachillerato</h3>
+  <ul>
+   <li>Modalidad que realmente encaja con sus intereses.</li>
+   <li>Materias de 1.º y 2.º, no solo el nombre de la modalidad.</li>
+   <li>Si piensa en universidad, revisar <strong>qué materias ponderan</strong> para 2 o 3 grados posibles.</li>
+   <li>Centro donde se imparte y desplazamiento.</li>
+  </ul>
+  <div class="actions no-print"><a class="btn secondary" href="orientacion_4ESO.html#bachillerato">Ver Bachillerato explicado</a></div>
+ </div>
+ <div class="mini">
+  <h3>Si está pensando en FP</h3>
+  <ul>
+   <li>Elegir primero un <strong>sector</strong>, no un centro.</li>
+   <li>Buscar varios ciclos relacionados, no uno solo.</li>
+   <li>Comprobar centros de La Palma y, si procede, otras islas.</li>
+   <li>Ordenar las opciones por <strong>preferencia real</strong>.</li>
+  </ul>
+  <div class="actions no-print"><a class="btn secondary" href="orientacion_4ESO.html#fp">Explorar FP</a></div>
+ </div>
+</div>
+<div class="context">
+ <div class="mini"><strong>41,42 %</strong><span class="small">de las ofertas analizadas en Canarias en 2024 pedían FP de GM o GS.</span></div>
+ <div class="mini"><strong>18,79 %</strong><span class="small">pedían titulación universitaria en el mismo indicador. No significa que una ruta sea “mejor”; indica que la FP tiene un peso laboral muy importante.</span></div>
+</div>
+</div></section>
+
+<section id="papeles"><div class="card orange">
+<h2>4 · Los papeleos: lo que de verdad no conviene perder</h2>
+<p>La familia debería pensar en el procedimiento como una cadena de cuatro pasos. <strong>Solicitar plaza no es lo mismo que matricularse.</strong></p>
+
+<div class="paper-flow">
+ <div class="paper-step"><strong>1 · Solicitud</strong><span>Presentar la petición dentro del plazo y ordenar correctamente las opciones.</span></div>
+ <div class="paper-step"><strong>2 · Lista provisional</strong><span>Comprobar admitido/a, reserva o excluido/a. Revisar errores.</span></div>
+ <div class="paper-step"><strong>3 · Lista definitiva</strong><span>Comprobar la adjudicación final y las instrucciones del centro.</span></div>
+ <div class="paper-step"><strong>4 · Matrícula</strong><span>Formalizar la plaza dentro del plazo. Si no se hace, se puede perder.</span></div>
 </div>
 
-<div class="card">
-<h2>Las dos rutas principales con título de ESO</h2>
-<div class="route">ESO → Bachillerato → PAU → Universidad</div>
-<div class="route">ESO → Bachillerato → CFGS → Trabajo / Universidad</div>
-<div class="route">ESO → CFGM → CFGS → Trabajo / Universidad</div>
-<p>La FP no impide llegar a la universidad. Y hacer Bachillerato tampoco obliga a ir a la universidad.</p>
+<div class="grid2" style="margin-top:15px">
+ <div class="mini">
+  <h3>Antes de abrir la solicitud</h3>
+  <ul class="checklist">
+   <li>Tener decididos Plan A, B y C.</li>
+   <li>Preparar una lista <strong>ordenada</strong> de centros/ciclos por preferencia.</li>
+   <li>Tener a mano identificación y datos de contacto.</li>
+   <li>Si se alegan circunstancias para baremación, preparar la documentación que solicite el procedimiento.</li>
+   <li>Usar un correo y teléfono que la familia consulte de verdad.</li>
+  </ul>
+ </div>
+ <div class="mini">
+  <h3>Después de enviar</h3>
+  <ul class="checklist">
+   <li>Guardar justificante o copia de la solicitud.</li>
+   <li>Anotar la fecha de publicación de listas.</li>
+   <li>Comprobar el estado de la solicitud, no esperar solo a un aviso.</li>
+   <li>Reclamar dentro del plazo si hay un error.</li>
+   <li>Cuando haya plaza, <strong>hacer la matrícula</strong>.</li>
+  </ul>
+ </div>
 </div>
 
-<div class="card">
-<h2>Bachillerato</h2>
-<p>El material del centro recoge cuatro modalidades: <strong>Ciencias y Tecnología</strong>, <strong>Humanidades y Ciencias Sociales</strong>, <strong>Artes</strong> y <strong>General</strong>. Cada modalidad combina materias comunes, de modalidad y optativas.</p>
-<p class="small">La oferta concreta de optativas del IES para 2027-28 debe comprobarse cuando el centro la publique.</p>
+<div class="actions no-print">
+ <a class="btn" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/bachillerato/">Admisión Bachillerato · Canarias</a>
+ <a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/formacion_profesional/">Admisión FP · Canarias</a>
 </div>
 
-<div class="card">
-<h2>Fechas que conviene reservar en 2027</h2>
-<table>
-<tr><th>Ruta</th><th>Solicitud esperada</th><th>Matrícula esperada</th></tr>
-<tr><td>Bachillerato</td><td>aprox. 19 abril–11 mayo</td><td>aprox. 25 junio–9 julio</td></tr>
-<tr><td>FP GM/GS</td><td>aprox. 8–25 abril</td><td>aprox. 1–9 julio</td></tr>
-<tr><td>Artes Plásticas y Diseño</td><td>aprox. 8–25 abril</td><td>aprox. 1–9 julio</td></tr>
-<tr><td>Enseñanzas Deportivas</td><td>aprox. 8–25 abril</td><td>aprox. 24 junio–9 julio</td></tr>
-</table>
-<p class="small">En Artes y en Deportivas puede haber pruebas específicas. En FP la prueba de acceso solo afecta a quienes acceden por esa vía, no al alumnado que cumple acceso directo por titulación.</p>
-</div>
+<div class="notice"><strong>Consejo:</strong> no rellenéis la solicitud con prisas el último día. Primero haced la lista de opciones en papel y después trasladadla al generador.</div>
+</div></section>
 
-<div class="card">
-<h2>Checklist familiar</h2>
-<ul>
-<li><strong>Febrero-marzo 2027:</strong> comprobar que ya se han publicado las convocatorias oficiales.</li>
-<li><strong>Antes de abril:</strong> tener preparados Plan A, B y C y ordenar centros/estudios por preferencia.</li>
-<li><strong>Abril-mayo:</strong> presentar la solicitud dentro de plazo.</li>
-<li><strong>Junio:</strong> revisar listas provisionales y reclamar si hay errores.</li>
-<li><strong>Final de junio-julio:</strong> revisar lista definitiva y formalizar matrícula.</li>
-<li><strong>Julio-septiembre:</strong> seguir llamamientos y vacantes si quedó en reserva.</li>
+<section id="fechas"><div class="card blue">
+<h2>5 · ¿Cuándo hay que estar atentos?</h2>
+<p>Estas son las <strong>fechas de 2026-27</strong>, solo como referencia para orientarnos de cara a 2027-28.</p>
+<div class="timeline">
+ <div class="time"><b>FP · abril</b><span>Solicitud 2026: <strong>9–24 abril</strong>.</span></div>
+ <div class="time"><b>Bachillerato · abril/mayo</b><span>Solicitud 2026: <strong>20 abril–11 mayo</strong>.</span></div>
+ <div class="time"><b>Junio</b><span>Listas provisionales/definitivas y posibles reclamaciones.</span></div>
+ <div class="time"><b>Finales de junio / julio</b><span>Matrícula del alumnado admitido.</span></div>
+</div>
+<div class="actions no-print">
+ <a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/bachillerato/calendario/index.html">Calendario Bachillerato 2026-27</a>
+ <a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/formacion_profesional/calendario/index.html">Calendario FP 2026-27</a>
+</div>
+<div class="notice"><strong>No usar estas fechas para presentar una solicitud de 2027-28.</strong> Son una referencia del curso anterior. Cuando se publique la nueva convocatoria, hay que sustituirlas por las oficiales.</div>
+</div></section>
+
+<section id="sintitulo"><div class="card orange">
+<h2>6 · Si no obtiene el título de ESO</h2>
+<p>No significa quedarse sin opciones. Según edad y situación académica pueden existir varias vías.</p>
+<div class="grid2">
+ <div class="mini">
+  <h3>Opciones a revisar</h3>
+  <ul class="checklist">
+   <li>Repetir 4.º ESO, si existe posibilidad.</li>
+   <li>Curso específico de acceso a CFGM.</li>
+   <li>Educación básica para personas adultas, cuando cumpla los requisitos.</li>
+   <li>Prueba de acceso a Ciclos Formativos de Grado Medio.</li>
+  </ul>
+ </div>
+ <div class="mini">
+  <h3>Prueba de acceso a Grado Medio</h3>
+  <p>Se puede realizar con <strong>17 años</strong> o cumpliéndolos durante el año natural de la prueba.</p>
+  <p class="small">El Gobierno de Canarias publica exámenes y solucionarios de convocatorias anteriores, muy útiles para saber qué se pide.</p>
+  <div class="actions no-print"><a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/acceso_ciclos_formativos/grado_medio/contenidos_examenes/">Ver exámenes anteriores</a></div>
+ </div>
+</div>
+</div></section>
+
+<section id="enlaces"><div class="card green">
+<h2>7 · Enlaces que conviene guardar</h2>
+<div class="linkgrid">
+ <div class="linkcard"><div><h3>🎯 ORIENTA del centro</h3><p class="small">Cuestionarios, información académica y orientación del IES Luis Cobiella Cuevas.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://elorienta.com/cobiella/">Abrir ORIENTA</a></div>
+ <div class="linkcard"><div><h3>🏫 Buscador oficial de centros</h3><p class="small">Para comprobar dónde se imparte realmente Bachillerato o FP.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/centroseducativos/buscador-centros-openlayers/">Buscar centros</a></div>
+ <div class="linkcard"><div><h3>🧰 Admisión FP</h3><p class="small">Solicitud, calendario, oferta por islas, listas, matrícula y ayuda.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/formacion_profesional/">Abrir admisión FP</a></div>
+ <div class="linkcard"><div><h3>🎓 Admisión Bachillerato</h3><p class="small">Solicitud, calendario, listas, matrícula, ayuda y normativa.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/bachillerato/">Abrir admisión Bachillerato</a></div>
+ <div class="linkcard"><div><h3>📞 Ayuda oficial · 012</h3><p class="small">La Consejería remite al Servicio de Información y Atención a las familias para dudas sobre admisión.</p></div><a class="btn secondary" target="_blank" rel="noopener" href="https://www.gobiernodecanarias.org/educacion/web/alumnado-familias/admision_alumnado/bachillerato/ayuda-informacion/">Ver ayuda</a></div>
+ <div class="linkcard"><div><h3>📊 Datos de salidas laborales</h3><p class="small">La web del alumnado incluye comparaciones actualizadas de universidad y FP. Mejor verlas allí que llenar esta guía de tablas.</p></div><a class="btn secondary" href="orientacion_4ESO.html#empleabilidad">Ver datos laborales</a></div>
+</div>
+</div></section>
+
+<section id="check"><div class="card purple">
+<h2>8 · Checklist familiar de una página</h2>
+<div class="printbox">
+<ul class="checklist">
+ <li>☐ Hemos hablado de intereses y forma de aprender.</li>
+ <li>☐ Tenemos un Plan A, un Plan B y un Plan C.</li>
+ <li>☐ Sabemos si vamos a solicitar Bachillerato, CFGM o ambas opciones.</li>
+ <li>☐ Hemos comprobado qué centros imparten realmente esos estudios.</li>
+ <li>☐ Hemos ordenado las opciones por preferencia real.</li>
+ <li>☐ Sabemos cuándo abre el plazo de solicitud.</li>
+ <li>☐ Guardaremos el justificante después de presentar la solicitud.</li>
+ <li>☐ Tenemos anotada la fecha de las listas provisionales.</li>
+ <li>☐ Sabemos que, si hay plaza, todavía falta formalizar la matrícula.</li>
+ <li>☐ Si no obtiene el título, conocemos las alternativas y la prueba de acceso a CFGM.</li>
 </ul>
 </div>
+<div class="notice"><strong>La frase útil en casa:</strong> «No necesito que tengas decidido tu futuro. Necesito que investiguemos juntos tres opciones que realmente aceptarías».</div>
+</div></section>
 
-<div class="card">
-<h2>Una regla sencilla</h2>
-<p><strong>Solicitar ≠ estar matriculado.</strong> Conseguir plaza no cierra el proceso: hay que formalizar la matrícula dentro del plazo correspondiente.</p>
+</main>
+
+<div class="mobile-nav">
+<a href="#hablar"><span>💬</span>Hablar</a>
+<a href="#rutas"><span>🧭</span>Rutas</a>
+<a href="#papeles"><span>📄</span>Papeles</a>
+<a href="#check"><span>✓</span>Checklist</a>
 </div>
 
-<button type="button" onclick="window.print()">Imprimir / guardar como PDF</button>
-<p class="small">Elaborado a partir del material de Orientación del IES Luis Cobiella Cuevas y de los calendarios oficiales de admisión de Canarias 2026-27. Las fechas de 2027 son estimadas.</p>
-</main>
 </body>
 </html>
