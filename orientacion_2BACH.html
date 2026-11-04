@@ -282,8 +282,140 @@ label{font-weight:650;font-size:.9rem}input,select,textarea{font:inherit;font-si
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,113,227,.35);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
+<style id="edu-visual-proposal">
+/* Propuesta independiente · sistema editorial educativo · noviembre 2026.
+   La capa visual conserva íntegros el documento y sus herramientas. */
+body.edu-preview {
+ --bg:#f2f5f7;--card:#fff;--ink:#173246;--muted:#4f6271;--line:#ced9df;
+ --blue:#1457b8;--purple:#365a79;--green:#236b55;--cyan:#226f79;
+ --shadow:none;--r:16px;
+ background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;
+ font-size:17px;line-height:1.62;accent-color:var(--blue);caret-color:var(--blue);
+}
+.edu-preview ::selection{background:#c9e8ef;color:#173246}
+.edu-preview a{text-underline-offset:.2em}
+.edu-preview a:not(.btn):hover{text-decoration-thickness:2px}
+.edu-preview :focus-visible{outline:3px solid #b95a15;outline-offset:4px}
+.edu-preview header{padding:52px 28px 32px;background:#e5eef4;border-bottom:1px solid #c4d3dd}
+.edu-preview .wrap,.edu-preview main>section,.edu-preview .nav{max-width:1160px}
+.edu-preview header .eyebrow{padding:0;background:none;color:#38586f;border-radius:0;font-size:.88rem;letter-spacing:.015em}
+.edu-preview h1,.edu-preview h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance;color:var(--ink)}
+.edu-preview h1{font-size:clamp(3rem,6.5vw,5.7rem);line-height:1.04;letter-spacing:-.035em;margin:25px 0 22px;max-width:1050px}
+.edu-preview .hero-lead{font-size:clamp(1.1rem,1.65vw,1.32rem);line-height:1.6;color:#385366;max-width:66ch;margin:0 0 24px}
+.edu-preview .hero-lead strong{color:#183e59;font-weight:700}
+.edu-preview .actions{gap:10px;margin-top:24px}
+.edu-preview .btn,.edu-preview button{border-radius:8px;padding:12px 17px;min-height:46px;font-weight:650;background:var(--blue);transition:background-color .16s ease,color .16s ease}
+.edu-preview .btn:hover,.edu-preview button:hover{filter:brightness(.94);text-decoration:none}
+.edu-preview .secondary,.edu-preview .btn.secondary,.edu-preview button.secondary{background:#fff!important;color:#1c4b6b!important;border:1px solid #b9cbd7!important}
+.edu-preview .notice{border:1px solid #d8c58f;border-radius:8px;background:#fff9e9;color:#635021;line-height:1.6;padding:16px 20px;font-size:.94rem;margin-top:26px;box-shadow:none}
+.edu-preview nav{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--line)}
+.edu-preview .nav{padding:8px 4px;gap:2px}
+.edu-preview .nav a{color:#29485d;border-radius:5px;font-size:.88rem;padding:11px 12px}
+.edu-preview .nav a:hover{background:#e9f1f6}
+.edu-preview main{padding:44px 24px 110px}
+.edu-preview main>section{margin-bottom:36px;scroll-margin-top:84px}
+.edu-preview .card{background:#fff;border:1px solid #d5dfe5;border-radius:16px;box-shadow:none;padding:clamp(24px,3.8vw,44px)}
+.edu-preview .card:before{display:none}
+.edu-preview .card.dark{background:#193e59;color:#e9f2f8;border:0}
+.edu-preview .card.dark h3{color:#fff}
+.edu-preview .card.dark .small{color:#d2e3ef}
+.edu-preview .tabs button{background:#eaf0f4;color:#254a65}
+.edu-preview .tabs button.active,.edu-preview .tabs button[aria-selected=true]{background:#193e59;color:#fff}
+.edu-preview h2{font-size:clamp(2rem,3.7vw,3.3rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 21px;max-width:28ch}
+.edu-preview h3{color:#173e57;line-height:1.35;font-size:1.18rem;letter-spacing:-.01em}
+.edu-preview p{margin-top:.65em;margin-bottom:1em}
+.edu-preview .card>p{max-width:76ch}
+.edu-preview .small{font-size:.95rem;line-height:1.62;color:var(--muted)}
+.edu-preview .tiny,.edu-preview .sourcebox,.edu-preview .branch,.edu-preview .filter-status{font-size:.86rem;line-height:1.55;color:var(--muted)}
+.edu-preview .grid2,.edu-preview .grid3,.edu-preview .grid4{gap:20px}
+.edu-preview .mini,.edu-preview .mini-card,.edu-preview .pau-step,.edu-preview .fpmarket-card,.edu-preview .bbva-conclusion{border-radius:10px;background:#f1f5f7;border:0;padding:22px;box-shadow:none}
+.edu-preview .good,.edu-preview .info,.edu-preview .warn{border-left-width:1px}
+.edu-preview .big,.edu-preview .big-number{color:#1457b8;letter-spacing:-.025em}
+.edu-preview .visual{border-radius:10px;padding:16px;border-color:#d7e0e6}
+.edu-preview .choice,.edu-preview .degree-card,.edu-preview .fpitem,.edu-preview .profile-card{border-radius:10px;border-color:#ccd9e2;box-shadow:none;padding:20px}
+.edu-preview .badge,.edu-preview .pill{background:#e5eff6;color:#204e6e;font-size:.78rem;border-radius:5px;padding:5px 9px}
+.edu-preview .cut{border-radius:6px;background:#eef3f6}
+.edu-preview .cut span{font-size:.84rem;color:#4f6271}
+.edu-preview .formula{border-radius:8px;background:#e8f1f5;letter-spacing:0;padding:22px;line-height:1.5}
+.edu-preview .calc-result{border-radius:12px;background:#e8f3ef;border:1px solid #b9d6ca;padding:26px}
+.edu-preview .score{color:#205d49;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.edu-preview label{font-size:.96rem;line-height:1.5}
+.edu-preview input,.edu-preview select,.edu-preview textarea{border-radius:7px;border-color:#aebfcb;min-height:46px;font-size:16px;background:#fff;color:#173246}
+.edu-preview input::placeholder,.edu-preview textarea::placeholder{color:#5a6d7a;opacity:1}
+.edu-preview input[type=radio],.edu-preview input[type=checkbox]{min-height:20px;min-width:20px;accent-color:#1457b8}
+.edu-preview details{border-radius:10px}
+.edu-preview summary{color:#173e57;line-height:1.45;min-height:48px}
+.edu-preview details[open]>summary{margin-bottom:14px}
+.edu-preview .tablewrap,.edu-preview .viewer,.edu-preview .uranking-collapsible{border-radius:10px;border-color:#cbd8e1}
+.edu-preview th{background:#eaf0f4;color:#264b65}
+.edu-preview th,.edu-preview td{padding:14px 16px;font-variant-numeric:tabular-nums;border-bottom-color:#d9e2e8}
+.edu-preview tbody tr:nth-child(even){background:#f8fafb}
+.edu-preview .planout{border-radius:10px;background:#eaf2f8;padding:24px}
+.edu-preview .fpmarket-kpi,.edu-preview .bbva-source,.edu-preview .fpmarket-source,.edu-preview .curriculum-link-compact{border-radius:10px;box-shadow:none}
+.edu-preview .quiz-card{border-radius:12px;box-shadow:none}
+.edu-preview .mobile-nav{backdrop-filter:none;background:#fff;border-color:#bfcfd9;border-radius:14px;box-shadow:0 5px 20px rgba(17,47,68,.12)}
+.edu-preview .mobile-sheet{border-radius:14px}
+.edu-preview .mobile-nav a,.edu-preview .mobile-nav button{color:#284d66!important}
+.edu-preview .mobile-more a{border-radius:7px;background:#edf3f7;color:#1b4663}
+.edu-preview #backTop{border-radius:9px}
+.edu-preview.edu-eso header .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.75fr);column-gap:70px;align-items:start}
+.edu-preview.edu-eso header .eyebrow{grid-column:1/-1}
+.edu-preview.edu-eso h1{grid-column:1;grid-row:2;font-size:clamp(3rem,6.5vw,5.8rem)}
+.edu-preview.edu-eso header .hero-lead{grid-column:1;grid-row:3}
+.edu-preview.edu-eso header .actions{grid-column:1;grid-row:4;margin-top:0}
+.edu-preview.edu-eso .journey{grid-column:2;grid-row:2/5;display:grid;grid-template-columns:1fr;align-self:center;background:#fff;border:0;border-radius:12px;box-shadow:none;gap:0;padding:12px;margin:24px 0 0;width:100%}
+.edu-preview.edu-eso .journey-step{padding:15px 18px;text-align:left;border-radius:7px;color:#526a7c;transition:background-color .2s ease}
+.edu-preview.edu-eso .journey-step b{color:#274e68;font-size:1.05rem}
+.edu-preview.edu-eso .journey-step.active{background:#193e59;color:#d9e9f4}
+.edu-preview.edu-eso .journey-step.active b{color:#fff}
+.edu-preview.edu-eso .journey-progress{grid-column:2;grid-row:5;width:100%;background:#c6d7e3;margin-top:13px}
+.edu-preview.edu-eso .journey-progress span{background:#1457b8}
+.edu-preview.edu-eso header .notice{grid-column:1/-1;grid-row:6}
+@media(min-width:1050px){
+ .edu-preview.edu-bach header .wrap{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.7fr);column-gap:64px}
+ .edu-preview.edu-bach header .eyebrow,.edu-preview.edu-bach h1{grid-column:1/-1}
+ .edu-preview.edu-bach header .hero-lead{grid-column:1;grid-row:3}
+ .edu-preview.edu-bach header .actions{grid-column:1;grid-row:4;margin-top:0}
+ .edu-preview.edu-bach header .notice{grid-column:2;grid-row:3/5;margin-top:0}
+}
+@media(max-width:900px){
+ .edu-preview.edu-eso header .wrap{column-gap:26px;grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr)}
+ .edu-preview.edu-eso h1{font-size:clamp(3rem,7vw,4.6rem)}
+}
+@media(max-width:760px){
+ body.edu-preview{font-size:16px;line-height:1.65}
+ .edu-preview header{padding:30px 20px 25px}
+ .edu-preview.edu-eso header .wrap{display:block}
+ .edu-preview h1,.edu-preview.edu-eso h1{font-size:clamp(2.65rem,11.5vw,4.7rem);line-height:1.07;margin:24px 0 20px;letter-spacing:-.03em}
+ .edu-preview .hero-lead{font-size:1.1rem;line-height:1.65;margin-bottom:22px}
+ .edu-preview header .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+ .edu-preview header .actions .btn{font-size:.9rem;padding:11px 9px;text-align:center}
+ .edu-preview.edu-eso .journey{grid-template-columns:1fr 1fr;margin-top:24px;padding:8px;gap:5px}
+ .edu-preview.edu-eso .journey-step{padding:13px 10px;font-size:.8rem}
+ .edu-preview.edu-eso .journey-step b{font-size:.88rem}
+ .edu-preview.edu-eso .journey-step span{display:block;font-size:.78rem;margin-top:3px}
+ .edu-preview.edu-eso .journey-progress{margin-top:10px}
+ .edu-preview .notice{padding:15px;font-size:.9rem;margin-top:22px}
+ .edu-preview main{padding:25px 12px 100px}
+ .edu-preview main>section{margin-bottom:23px}
+ .edu-preview .card{padding:26px 18px;border-radius:12px}
+ .edu-preview h2{font-size:2.05rem;margin-bottom:19px}
+ .edu-preview .mini,.edu-preview .mini-card,.edu-preview .pau-step{padding:20px}
+ .edu-preview th,.edu-preview td{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(body.edu-preview){scroll-behavior:auto}
+ .edu-preview *{animation:none!important;transition:none!important}
+}
+@media print{
+ .edu-preview header{padding:20px;background:#fff}
+ .edu-preview main{padding:12px}
+ .edu-preview .card{border-color:#bbb}
+ .edu-preview.edu-eso header .wrap,.edu-preview.edu-bach header .wrap{display:block}
+}
+</style>
 </head>
-<body>
+<body class="edu-preview edu-bach">
 <header>
 <div class="wrap">
 <span class="eyebrow">IES Luis Cobiella Cuevas · 2.º Bachillerato</span>
